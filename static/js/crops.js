@@ -1,0 +1,73 @@
+/* Crop recommendations page */
+(function(){
+  let cropsData=[], soilData=[], selected=null;
+  const lang=()=>localStorage.getItem('agr_lang')||'en';
+
+  async function init(){
+    const d=await fetchJSON('/api/crops');
+    cropsData=d.crops; soilData=d.soil_types||[];
+    renderGrid();
+    document.addEventListener('langchange',()=>{ if(selected) renderGrid(); });
+  }
+
+  function cropName(c){ return lang()==='rw'&&c.name_rw?c.name_rw:c.name; }
+
+  function renderGrid(){
+    const grid=document.getElementById('cropGrid');
+    grid.innerHTML=cropsData.map(c=>`
+      <div class="col-6 col-md-4 col-xl-3">
+        <div class="card crop-card h-100 ${selected===c.key?'active':''}" data-key="${c.key}">
+          <div class="card-body text-center p-3">
+            <div class="crop-icon">${c.icon||'🌱'}</div>
+            <div class="fw-semibold">${esc(cropName(c))}</div>
+            <div class="small text-muted">${esc(c.category)}</div>
+          </div>
+        </div>
+      </div>`).join('');
+    grid.querySelectorAll('.crop-card').forEach(el=>
+      el.onclick=()=>{selected=el.dataset.key;renderGrid();loadAdvice(selected);});
+  }
+
+  async function loadAdvice(key){
+    const box=document.getElementById('cropDetail');
+    box.innerHTML='<div class="text-center py-4"><div class="spinner-border text-success"></div></div>';
+    try{
+      const soil=document.getElementById('calSoil')?.value||'';
+      const a=await fetchJSON(`/api/crop-advice?crop=${encodeURIComponent(key)}&soil=${encodeURIComponent(soil)}`);
+      if(a.error){box.innerHTML=`<div class="card-body text-danger">${esc(a.error)}</div>`;return;}
+      const req=a.requirements||{};
+      const cal=a.planting_calendar||{};
+      box.innerHTML=`
+        <div class="card-body">
+          <div class="text-center mb-3">
+            <div style="font-size:2.5rem">${cropsData.find(c=>c.key===key)?.icon||'🌱'}</div>
+            <h5 class="fw-bold">${esc(a.crop)}</h5>
+            <div class="fs-4 fw-bold text-success">${a.score}/100</div>
+            <span class="badge bg-success">${esc(a.verdict)}</span>
+          </div>
+          <div class="mb-3">
+            <div class="progress" style="height:10px"><div class="progress-bar bg-success" style="width:${a.score}%"></div></div>
+          </div>
+          <h6 class="small fw-semibold">Why?</h6>
+          <ul class="small">${(a.reasons||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+          <h6 class="small fw-semibold">Requirements</h6>
+          <ul class="small text-muted">
+            <li>Rain: ${req.season_mm||'—'}</li>
+            <li>Temp: ${req.temp_min_c}–${req.temp_max_c}°C</li>
+            <li>Duration: ~${req.duration_days} days</li>
+            <li>Soil: ${req.soil||'—'}</li>
+          </ul>
+          <h6 class="small fw-semibold">Suggested calendar</h6>
+          <table class="table table-sm small mb-0">
+            ${[['Land prep',cal.land_preparation],['Planting',cal.planting],['Fertilize',cal.fertilizer],['Weeding',cal.weeding],['Harvest',cal.harvest]]
+              .map(([k,v])=>`<tr><td class="text-muted">${k}</td><td>${esc(v||'—')}</td></tr>`).join('')}
+          </table>
+          <p class="small text-muted mt-2 mb-0">${esc(a.disclaimer||'')}</p>
+        </div>`;
+    }catch(e){
+      box.innerHTML=`<div class="card-body text-danger small">${esc(e.message)}</div>`;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded',init);
+})();

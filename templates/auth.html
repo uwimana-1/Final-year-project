@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGRISEASON RWANDA — Login / Register</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-body">
+<div class="container">
+  <div class="row justify-content-center align-items-center min-vh-100">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow-lg auth-card">
+        <div class="card-body p-4 p-md-5">
+          <div class="text-center mb-4">
+            <div class="display-4">🌾</div>
+            <h2 class="fw-bold text-success">AGRISEASON <span class="text-warning">RWANDA</span></h2>
+            <p class="text-muted" data-i18n="auth.tagline">Smart farming decisions for every Rwandan farmer</p>
+          </div>
+
+          <ul class="nav nav-pills nav-fill mb-4" id="authTabs">
+            <li class="nav-item"><button class="nav-link {{ 'active' if mode=='login' }}" data-bs-toggle="pill" data-bs-target="#loginPane" data-i18n="auth.login">Login</button></li>
+            <li class="nav-item"><button class="nav-link {{ 'active' if mode=='register' }}" data-bs-toggle="pill" data-bs-target="#registerPane" data-i18n="auth.register">Register</button></li>
+          </ul>
+
+          <div class="tab-content">
+            <div class="tab-pane fade {{ 'show active' if mode=='login' }}" id="loginPane">
+              <form method="post" action="/login">
+                <div class="mb-3">
+                  <label class="form-label" data-i18n="auth.phone">Phone number</label>
+                  <input type="tel" name="phone" class="form-control" required placeholder="+250 7XX XXX XXX">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" data-i18n="auth.password">Password</label>
+                  <input type="password" name="password" class="form-control" required>
+                </div>
+                <button class="btn btn-success w-100 py-2" data-i18n="auth.login">Login</button>
+              </form>
+            </div>
+
+            <div class="tab-pane fade {{ 'show active' if mode=='register' }}" id="registerPane">
+              <form method="post" action="/register" id="regForm">
+                <div class="row g-2">
+                  <div class="col-12">
+                    <label class="form-label" data-i18n="auth.fullname">Full name</label>
+                    <input type="text" name="name" class="form-control" required>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" data-i18n="auth.phone">Phone number</label>
+                    <input type="tel" name="phone" class="form-control" required>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" data-i18n="auth.district">District</label>
+                    <select name="district" id="districtSel" class="form-select" required>
+                      <option value="" data-i18n="auth.selectDistrict">Select district…</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" data-i18n="auth.sector">Sector</label>
+                    <input type="text" name="sector" class="form-control" placeholder="e.g. Nyamyumba">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" data-i18n="auth.village">Village / Cell</label>
+                    <input type="text" name="village" class="form-control" placeholder="e.g. Gitare">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" data-i18n="auth.location">Farm location (optional — use GPS)</label>
+                    <div class="input-group">
+                      <input type="text" id="gpsCoords" class="form-control" placeholder="Lat, Lon — click map to set">
+                      <button type="button" class="btn btn-outline-success" id="locateBtn" data-i18n="auth.locate">Locate</button>
+                    </div>
+                    <input type="hidden" name="latitude" id="latInput">
+                    <input type="hidden" name="longitude" id="lonInput">
+                    <div id="miniMap" class="mt-2 rounded" style="height:160px"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" data-i18n="auth.password">Password</label>
+                    <input type="password" name="password" class="form-control" required minlength="6">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" data-i18n="auth.confirm">Confirm password</label>
+                    <input type="password" name="confirm_password" class="form-control" required>
+                  </div>
+                </div>
+                <button class="btn btn-success w-100 py-2 mt-3" data-i18n="auth.register">Register</button>
+                <p class="small text-muted mt-2 mb-0" data-i18n="auth.demo">Demo admin: phone <b>admin</b> is not usable — admin login uses the seeded admin account.</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="text-center text-white mt-3 small" data-i18n="auth.footer">© 2026 AGRISEASON RWANDA — supporting Rwandan agriculture</p>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+<script>
+// load districts
+fetch('/api/locations').then(r=>r.json()).then(data=>{
+  const sel=document.getElementById('districtSel');
+  for(const [prov,ds] of Object.entries(data)){
+    const g=document.createElement('optgroup'); g.label=prov;
+    ds.forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent=d;g.appendChild(o);});
+    sel.appendChild(g);
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — AGRISEASON RWANDA{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <div>
+    <h4 class="mb-0 fw-bold" data-i18n="dash.title">Farming Dashboard</h4>
+    <p class="text-muted mb-0 small" id="locationLine">—</p>
+  </div>
+  <button class="btn btn-sm btn-outline-success" id="refreshWeather" data-i18n="dash.refresh">↻ Refresh weather</button>
+</div>
+
+<div id="weatherError" class="alert alert-warning d-none" data-i18n="dash.weatherError">
+  Weather service unavailable. Showing cached data if any.
+</div>
+
+<!-- Current weather -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card stat-card h-100"><div class="card-body text-center">
+      <div class="stat-icon">🌡️</div><div class="fs-4 fw-bold" id="curTemp">--</div>
+      <div class="text-muted small" data-i18n="dash.temp">Temperature</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card h-100"><div class="card-body text-center">
+      <div class="stat-icon">🌧️</div><div class="fs-4 fw-bold" id="curRain">--</div>
+      <div class="text-muted small" data-i18n="dash.rain">Rain today</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card h-100"><div class="card-body text-center">
+      <div class="stat-icon">💧</div><div class="fs-4 fw-bold" id="curHum">--</div>
+      <div class="text-muted small" data-i18n="dash.humidity">Humidity</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card h-100"><div class="card-body text-center">
+      <div class="stat-icon">🌬️</div><div class="fs-4 fw-bold" id="curWind">--</div>
+      <div class="text-muted small" data-i18n="dash.wind">Wind</div>
+    </div></div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-8">
+    <div class="card h-100">
+      <div class="card-header bg-success text-white d-flex justify-content-between">
+        <span data-i18n="dash.forecast7">7-Day Forecast</span>
+        <small id="forecastSource" class="text-white-50"></small>
+      </div>
+      <div class="card-body p-2">
+        <canvas id="forecastChart" height="110"></canvas>
+        <div id="forecastTable" class="table-responsive mt-2"></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card h-100">
+      <div class="card-header bg-light"><span data-i18n="dash.season">Current Season</span></div>
+      <div class="card-body" id="seasonBox">
+        <p class="text-muted small" data-i18n="dash.loading">Loading…</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-header bg-light"><span data-i18n="dash.activity">Recommended Activities</span></div>
+      <div class="card-body" id="activityBox"></div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-header bg-light"><span data-i18n="dash.map">Your Farm Location</span></div>
+      <div id="map" style="height:260px"></div>
+      <div class="card-body pt-2">
+        <p class="small text-muted mb-1" data-i18n="dash.mapNote">GPS location used for weather and advice.</p>
+        <div id="announcements" class="small"></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+window.USER = {{ user | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

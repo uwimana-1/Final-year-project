@@ -1,0 +1,143 @@
+/* Dashboard: weather, forecast chart, season info, activities, map */
+(function(){
+  const user = window.USER || {};
+  const hasLoc = user.latitude != null && user.longitude != null;
+
+  document.getElementById('locationLine').textContent =
+    [user.district, user.sector, user.province].filter(Boolean).join(' • ') || 'Location not set';
+
+  let chart;
+  const WMO = {
+    0:'Clear sky',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',
+    45:'Fog',48:'Depositing rime fog',51:'Light drizzle',53:'Drizzle',
+    55:'Dense drizzle',61:'Slight rain',63:'Rain',65:'Heavy rain',
+    71:'Slight snow',73:'Snow',75:'Heavy snow',80:'Slight showers',
+    81:'Showers',82:'Violent showers',95:'Thunderstorm',96:'Tstorm+hail',
+    99:'Tstorm+hail'
+  };
+
+  async function loadWeather(){
+    try{
+      const w = await fetchJSON('/api/weather');
+      if(w.error) throw new Error(w.error);
+      renderWeather(w);
+      document.getElementById('weatherError').classList.add('d-none');
+    }catch(e){
+      document.getElementById('weatherError').classList.remove('d-none');
+      document.getElementById('weatherError').textContent =
+        'Weather service unavailable: ' + e.message;
+    }
+    loadAdvice();
+  }
+
+  function renderWeather(w){
+    const c = w.current || {};
+    document.getElementById('curTemp').textContent =
+      c.temperature_2m!=null ? c.temperature_2m.toFixed(1)+'°C' : '—';
+    document.getElementById('curRain').textContent =
+      c.precipitation!=null ? c.precipitation.toFixed(1)+' mm' : '—';
+    document.getElementById('curHum').textContent =
+      c.relative_humidity_2m!=null ? c.relative_humidity_2m+'%' : '—';
+    document.getElementById('curWind').textContent =
+      c.wind_speed_10m!=null ? c.wind_speed_10m.toFixed(0)+' km/h' : '—';
+    document.getElementById('forecastSource').textContent =
+      (w.source||'') + (w.fetched_at ? ' • '+w.fetched_at : '');
+
+    const d = w.daily||{};
+    const times=d.time||[], tmax=d.temperature_2m_max||[], tmin=d.temperature_2m_min||[],
+          rain=d.precipitation_sum||[], prob=d.precipitation_probability_max||[];
+
+    // chart
+    const ctx=document.getElementById('forecastChart');
+    if(chart) chart.destroy();
+    chart=new Chart(ctx,{type:'line',data:{labels:times.map(x=>x.slice(5)),
+      datasets:[
+        {label:'Max °C',data:tmax,borderColor:'#1b7a3d',tension:.3},
+        {label:'Min °C',data:tmin,borderColor:'#7fb069',tension:.3},
+        {label:'Rain mm',data:rain,borderColor:'#0d6efd',tension:.3,yAxisID:'y1'}
+      ]},options:{plugins:{legend:{position:'bottom'}},
+        scales:{y:{title:{display:true,text:'°C'}},y1:{position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'mm'}}}}});
+
+    // table
+    let html='<table class="table table-sm table-striped mb-0"><thead><tr><th>Date</th><th>Min</th><th>Max</th><th>Rain</th><th>Prob</th></tr></thead><tbody>';
+    times.forEach((dt,i)=>{
+      html+=`<tr><td>${esc(dt)}</td><td>${tmin[i]!=null?tmin[i].toFixed(0)+'°C':'—'}</td><td>${tmax[i]!=null?tmax[i].toFixed(0)+'°C':'—'}</td><td>${rain[i]!=null?rain[i].toFixed(1)+' mm':'—'}</td><td>${prob[i]!=null?prob[i]+'%':'—'}</td></tr>`;
+    });
+    document.getElementById('forecastTable').innerHTML=html+'</tbody></table>';
+  }
+
+  async function loadAdvice(){
+    try{
+      const a = await fetchJSON('/api/season-advice');
+      renderSeason(a);
+      renderActivities(a);
+    }catch(e){
+      document.getElementById('seasonBox').innerHTML=
+        `<p class="text-danger small">${esc(e.message)}</p>`;
+    }
+  }
+
+  function renderSeason(a){
+    const box=document.getElementById('seasonBox');
+    const p=a.current_phase||{};
+    const r=a.drought_risk||{};
+    box.innerHTML=`
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="fw-semibold">${esc(p.phase||'—')}</span>
+        ${badge(r.level||'low')}
+      </div>
+      <p class="small mb-1">${p.basis==='climatology'?'Based on long-term climate normals':'Estimated from seasonal model'}</p>
+      ${r.factors&&r.factors.length?`<ul class="small text-muted mb-0">${r.factors.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
+      <hr>
+      <p class="small text-muted mb-0">${esc(a.disclaimer||'')}</p>`;
+  }
+
+  function renderActivities(a){
+    const box=document.getElementById('activityBox');
+    const acts=[];
+    const m=new Date().getMonth()+1;
+    // generic seasonal activities
+    if(m>=2&&m<=4) acts.push('🌱 Land preparation and planting for the long rains');
+    if(m>=5&&m<=6) acts.push('🌿 Weeding and top-dressing young crops');
+    if(m>=7&&m<=8) acts.push('💧 Dry-season: irrigation and moisture conservation');
+    if(m>=9&&m<=10) acts.push('🌾 Land preparation for the short rains');
+    if(m>=11&&m<=1) acts.push('🧺 Harvesting and post-harvest handling');
+    const alerts=(a.alerts||[]).slice(0,3);
+    let html=acts.map(x=>`<div class="d-flex gap-2 mb-2"><span>✓</span><span>${esc(x)}</span></div>`).join('');
+    if(alerts.length){
+      html+='<hr><div class="fw-semibold small mb-1">Alerts</div>'+
+        alerts.map(al=>`<div class="alert alert-warning small py-1 px-2 mb-1">${esc(al.message)}</div>`).join('');
+    }
+    box.innerHTML=html||'<p class="text-muted small">No specific activities — see Season Advisor.</p>';
+  }
+
+  function initMap(){
+    const el=document.getElementById('map');
+    if(!el||typeof L==='undefined')return;
+    const lat=user.latitude??-1.94, lon=user.longitude??30.06;
+    const map=L.map(el).setView([lat,lon],10);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+    L.marker([lat,lon]).addTo(map).bindPopup(esc(user.district||'Your farm')).openPopup();
+  }
+
+  async function loadAnnouncements(){
+    try{
+      const list=await fetchJSON('/api/announcements');
+      const el=document.getElementById('announcements');
+      el.innerHTML=list.length?
+        '<div class="fw-semibold mb-1">📢 Announcements</div>'+
+        list.slice(0,3).map(a=>`<div class="mb-2"><b>${esc(a.title)}</b><br><span class="text-muted">${esc(a.created_at)}</span><br>${esc(a.body).slice(0,120)}${a.body.length>120?'…':''}</div>`).join('')
+        :'';
+    }catch(e){}
+  }
+
+  document.addEventListener('DOMContentLoaded',()=>{
+    if(!hasLoc){
+      document.getElementById('weatherError').classList.remove('d-none');
+      document.getElementById('weatherError').textContent=
+        'No farm location set. Update your profile or register with GPS to get local weather.';
+    }
+    initMap(); loadWeather(); loadAnnouncements();
+    document.getElementById('refreshWeather').onclick=loadWeather;
+  });
+})();

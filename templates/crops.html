@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Crop Recommendations — AGRISEASON RWANDA{% endblock %}
+{% block content %}
+<div class="mb-3">
+  <h4 class="fw-bold mb-0" data-i18n="crops.title">Crop Recommendations</h4>
+  <p class="text-muted small mb-0" data-i18n="crops.subtitle">Choose a crop to see how suitable it is for your location and season.</p>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="row g-3" id="cropGrid"></div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card" id="cropDetail">
+      <div class="card-body text-center text-muted py-5">
+        <div style="font-size:3rem">🌱</div>
+        <p data-i18n="crops.selectPrompt">Select a crop to view recommendations</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/crops.js') }}"></script>
+{% endblock %}

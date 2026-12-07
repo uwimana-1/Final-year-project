@@ -1,0 +1,55 @@
+/* Registration page: district->coords autofill + GPS + mini map */
+(function(){
+  let map, marker;
+  const coords = {}; // district -> {lat,lon} fetched from /api/locations? we need coords file
+
+  async function loadCoords(){
+    try{
+      // district_coords is exposed via a dedicated endpoint? Use /api/district-coords
+      const d = await fetchJSON('/api/district-coords');
+      Object.assign(coords, d);
+    }catch(e){ /* coords optional */ }
+  }
+
+  function setPoint(lat, lon){
+    document.getElementById('latInput').value = lat.toFixed(5);
+    document.getElementById('lonInput').value = lon.toFixed(5);
+    document.getElementById('gpsCoords').value = lat.toFixed(4)+', '+lon.toFixed(4);
+    if(map){
+      if(marker) marker.setLatLng([lat,lon]);
+      else marker = L.marker([lat,lon]).addTo(map);
+      map.setView([lat,lon],12);
+    }
+  }
+
+  function initMap(){
+    const el = document.getElementById('miniMap');
+    if(!el || typeof L==='undefined') return;
+    map = L.map(el).setView([-1.94,30.06],8);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+      attribution:'© OpenStreetMap'}).addTo(map);
+    map.on('click', e=>setPoint(e.latlng.lat, e.latlng.lng));
+  }
+
+  document.addEventListener('DOMContentLoaded', async ()=>{
+    await loadCoords();
+    initMap();
+
+    const sel = document.getElementById('districtSel');
+    sel.addEventListener('change', ()=>{
+      const c = coords[sel.value];
+      if(c && map){ map.setView([c.lat,c.lon],9);
+        if(marker) marker.setLatLng([c.lat,c.lon]);
+        else marker=L.marker([c.lat,c.lon]).addTo(map);
+        setPoint(c.lat,c.lon);
+      }
+    });
+
+    document.getElementById('locateBtn')?.addEventListener('click', ()=>{
+      if(!navigator.geolocation){ alert('GPS not supported on this device.'); return; }
+      navigator.geolocation.getCurrentPosition(
+        p=>setPoint(p.coords.latitude, p.coords.longitude),
+        ()=>alert('Could not get your location. Check permissions.'));
+    });
+  });
+})();
