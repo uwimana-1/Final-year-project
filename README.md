@@ -108,6 +108,28 @@ Or use `run.bat` (created in project root) which does this automatically.
 | `GET /api/me` | farmer | Current user |
 | `GET/POST/DELETE /api/admin/*` | admin | Users, announcements, stats, password |
 
+## Install on Android (PWA)
+
+AGRISEASON is a Progressive Web App — it installs on Android like a native
+app, with no Play Store and no app-store fees.
+
+1. **Deploy the app to a public HTTPS URL** (required for install).
+   Free options: Render, Railway, PythonAnywhere, or a VPS with Nginx +
+   Let's Encrypt. Example on Render: build `pip install -r requirements.txt`,
+   start `python app.py`, set `HOST=0.0.0.0` and `PORT=$PORT`.
+2. On the Android phone, open the URL in **Chrome**.
+3. Tap the **⋮ menu → "Add to Home screen" → "Install"**.
+4. The app appears on the home screen with the AGRISEASON icon and opens
+   full-screen (standalone, no browser bars).
+
+Offline: the service worker caches pages and static assets; weather APIs
+require connectivity (cached pages remain viewable offline).
+
+**Local Wi-Fi testing:** run `run-lan.bat`, find your PC's IPv4 address
+(`ipconfig`), and open `http://<PC-IP>:5000` on the phone. Note: Chrome only
+enables the *Install* prompt on secure (HTTPS) origins, so LAN testing works
+for browsing but not installing — deploy with HTTPS for real installs.
+
 ## Future work
 
 - SMS/email alerts (e.g. Africa's Talking, SendGrid) — notification hooks are

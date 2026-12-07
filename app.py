@@ -4,7 +4,7 @@ import os
 from datetime import datetime
 
 from flask import (Flask, jsonify, render_template, request, redirect,
-                   url_for, session, flash, abort)
+                   url_for, session, flash, abort, send_file)
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 
@@ -197,6 +197,12 @@ def register_routes(app):
     def admin():
         return render_template("admin.html", user=current_user())
 
+    # ---------------- PWA ----------------
+    @app.route("/manifest.json")
+    def manifest():
+        return send_file(os.path.join(app.static_folder, "manifest.json"),
+                         mimetype="application/manifest+json")
+
     # ---------------- data APIs ----------------
     @app.route("/api/locations")
     def api_locations():
@@ -346,4 +352,6 @@ def district_coords(district):
 app = create_app()
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(debug=True,
+            host=os.environ.get("HOST", "127.0.0.1"),
+            port=int(os.environ.get("PORT", "5000")))
