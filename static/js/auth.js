@@ -22,6 +22,27 @@
     }
   }
 
+  let districtLayer=null;
+  async function paintDistrict(name){
+    if(!map) return;
+    try{
+      const geo=await fetchJSON('/api/rwanda-map');
+      if(districtLayer) map.removeLayer(districtLayer);
+      districtLayer=L.geoJSON(geo,{
+        style:f=>f.properties.shapeName===name
+          ? {color:'#f0ad4e',weight:3,fillColor:'#fff3cd',fillOpacity:.5}
+          : {color:'#1b7a3d',weight:1,fillColor:'#d4edda',fillOpacity:.15},
+        onEachFeature:(f,l)=>l.bindTooltip(f.properties.shapeName,{sticky:true})
+      }).addTo(map);
+      if(name){
+        districtLayer.eachLayer(l=>{
+          if(l.feature&&l.feature.properties.shapeName===name)
+            map.fitBounds(l.getBounds(),{padding:[15,15]});
+        });
+      }
+    }catch(e){}
+  }
+
   function initMap(){
     const el = document.getElementById('miniMap');
     if(!el || typeof L==='undefined') return;
@@ -29,6 +50,7 @@
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
       attribution:'© OpenStreetMap'}).addTo(map);
     map.on('click', e=>setPoint(e.latlng.lat, e.latlng.lng));
+    paintDistrict('');
   }
 
   document.addEventListener('DOMContentLoaded', async ()=>{
@@ -38,6 +60,7 @@
     const sel = document.getElementById('districtSel');
     sel.addEventListener('change', ()=>{
       const c = coords[sel.value];
+      paintDistrict(sel.value);
       if(c && map){ map.setView([c.lat,c.lon],9);
         if(marker) marker.setLatLng([c.lat,c.lon]);
         else marker=L.marker([c.lat,c.lon]).addTo(map);

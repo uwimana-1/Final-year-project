@@ -72,11 +72,19 @@ def get_weather(lat, lon):
             "forecast_days": 7,
         }
         data = _get(OPEN_METEO, params)
+        elevation = None
+        try:
+            elev = _get("https://api.open-meteo.com/v1/elevation",
+                        {"latitude": lat, "longitude": lon})
+            if elev.get("elevation"):
+                elevation = elev["elevation"][0]
+        except WeatherUnavailable:
+            pass
         return {
             "source": "Open-Meteo (forecast model blend)",
             "fetched_at": _now_rwanda().isoformat(timespec="minutes"),
             "is_forecast": True,
-            "location": {"lat": lat, "lon": lon},
+            "location": {"lat": lat, "lon": lon, "elevation_m": elevation},
             "current": data.get("current", {}),
             "daily": data.get("daily", {}),
         }

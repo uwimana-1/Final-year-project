@@ -42,6 +42,11 @@
       c.wind_speed_10m!=null ? c.wind_speed_10m.toFixed(0)+' km/h' : '—';
     document.getElementById('forecastSource').textContent =
       (w.source||'') + (w.fetched_at ? ' • '+w.fetched_at : '');
+    const el=w.location&&w.location.elevation_m;
+    if(el!=null){
+      const ll=document.getElementById('locationLine');
+      ll.textContent=ll.textContent.replace(/ • [\d]+ m$/,'')+` • ${Math.round(el)} m altitude`;
+    }
 
     const d = w.daily||{};
     const times=d.time||[], tmax=d.temperature_2m_max||[], tmin=d.temperature_2m_min||[],
@@ -111,12 +116,37 @@
     box.innerHTML=html||'<p class="text-muted small">No specific activities — see Season Advisor.</p>';
   }
 
-  function initMap(){
+  async function initMap(){
     const el=document.getElementById('map');
     if(!el||typeof L==='undefined')return;
     const lat=user.latitude??-1.94, lon=user.longitude??30.06;
     const map=L.map(el).setView([lat,lon],10);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+
+    // Rwanda district boundaries (geoBoundaries / Open Data Rwanda)
+    try{
+      const geo=await fetchJSON('/api/rwanda-map');
+      const districtName=(user.district||'').trim();
+      const layer=L.geoJSON(geo,{
+        style:f=>({
+          color: f.properties.shapeName===districtName ? '#f0ad4e' : '#1b7a3d',
+          weight: f.properties.shapeName===districtName ? 3 : 1,
+          fillColor: f.properties.shapeName===districtName ? '#fff3cd' : '#d4edda',
+          fillOpacity: f.properties.shapeName===districtName ? .55 : .25,
+        }),
+        onEachFeature:(f,l)=>{
+          l.bindTooltip(f.properties.shapeName,{sticky:true});
+        }
+      }).addTo(map);
+      // zoom to user's district if known
+      if(districtName){
+        layer.eachLayer(l=>{
+          if(l.feature&&l.feature.properties.shapeName===districtName)
+            map.fitBounds(l.getBounds(),{padding:[20,20]});
+        });
+      }
+    }catch(e){ /* boundaries optional */ }
+
     L.marker([lat,lon]).addTo(map).bindPopup(esc(user.district||'Your farm')).openPopup();
   }
 

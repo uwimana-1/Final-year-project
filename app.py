@@ -212,6 +212,12 @@ def register_routes(app):
     def api_district_coords():
         return jsonify(load_json("district_coords.json"))
 
+    @app.route("/api/rwanda-map")
+    def api_rwanda_map():
+        path = os.path.join(DATA_DIR, "rwanda_districts.geojson")
+        with open(path, encoding="utf-8") as f:
+            return jsonify(json.load(f))
+
     @app.route("/api/crops")
     def api_crops():
         return jsonify(load_json("crops.json"))
@@ -237,6 +243,10 @@ def register_routes(app):
         u = current_user()
         if lat is None or lon is None:
             lat, lon = u.latitude, u.longitude
+        if lat is None or lon is None:
+            return jsonify({"error": "No farm location set. Please update "
+                                     "your profile or register with a "
+                                     "district/GPS location."}), 400
         try:
             return jsonify(get_weather(lat, lon))
         except WeatherUnavailable as e:
@@ -249,6 +259,10 @@ def register_routes(app):
         u = current_user()
         lat = request.args.get("lat", type=float) or u.latitude
         lon = request.args.get("lon", type=float) or u.longitude
+        if lat is None or lon is None:
+            return jsonify({"error": "No farm location set. Please update "
+                                     "your profile or register with a "
+                                     "district/GPS location."}), 400
         return jsonify(season_advice(lat, lon))
 
     @app.route("/api/crop-advice")
@@ -259,6 +273,10 @@ def register_routes(app):
         crop = request.args.get("crop", "")
         lat = request.args.get("lat", type=float) or u.latitude
         lon = request.args.get("lon", type=float) or u.longitude
+        if lat is None or lon is None:
+            return jsonify({"error": "No farm location set. Please update "
+                                     "your profile or register with a "
+                                     "district/GPS location."}), 400
         soil = request.args.get("soil", "")
         result = crop_advice(crop, lat, lon, soil=soil)
         return jsonify(result)
