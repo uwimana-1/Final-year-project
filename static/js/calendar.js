@@ -21,11 +21,17 @@
     try{
       const a=await fetchJSON(`/api/crop-advice?crop=${encodeURIComponent(key)}&soil=${encodeURIComponent(soil)}`);
       const cal=a.planting_calendar||{};
-      const order=[['Land preparation',cal.land_preparation],['Planting',cal.planting],['Fertilizer application',cal.fertilizer],['Weeding',cal.weeding],['Irrigation',cal.irrigation],['Harvesting',cal.harvest]];
+      const MONTHS_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const MONTHS_RW=['Mutarama','Gashyantare','Werurwe','Mata','Gicurasi','Kamena','Nyakanga','Kanama','Nzeri','Ukwakira','Ugushyingo','Ukubo'];
+      function loc(s){
+        if((localStorage.getItem('agr_lang')||'en')!=='rw'||!s) return s;
+        return String(s).replace(/\b[A-Z][a-z]+\b/g,m=>{const i=MONTHS_EN.indexOf(m);return i>=0?MONTHS_RW[i]:m;});
+      }
+      const order=[[t('cal.landPrep'),cal.land_preparation],[t('cal.planting'),cal.planting],[t('cal.fertilizer'),cal.fertilizer],[t('cal.weeding'),cal.weeding],[t('cal.irrigation'),cal.irrigation],[t('cal.harvest'),cal.harvest]];
       document.getElementById('calTable').innerHTML=order.map(([k,v])=>
-        `<tr><td class="text-muted" style="width:35%">${k}</td><td>${esc(v||'—')}</td></tr>`).join('');
+        `<tr><td class="text-muted" style="width:35%">${k}</td><td>${esc(loc(v)||'—')}</td></tr>`).join('');
       document.getElementById('calTimeline').innerHTML=order.slice(0,5).map(([k,v])=>
-        `<div class="col"><div class="border rounded p-2 h-100"><div class="small text-muted">${k}</div><div class="fw-semibold small">${esc(v||'—')}</div></div></div>`).join('');
+        `<div class="col"><div class="border rounded p-2 h-100"><div class="small text-muted">${k}</div><div class="fw-semibold small">${esc(loc(v)||'—')}</div></div></div>`).join('');
       document.getElementById('calNote').textContent=cal.note||a.disclaimer||'';
     }catch(e){
       document.getElementById('calTable').innerHTML=`<tr><td class="text-danger">${esc(e.message)}</td></tr>`;

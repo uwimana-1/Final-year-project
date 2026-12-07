@@ -5,10 +5,10 @@
   async function loadStats(){
     const s=await fetchJSON('/api/admin/stats');
     document.getElementById('adminStats').innerHTML=[
-      ['👥',s.total_users,'Total users'],
-      ['🌾',s.farmers,'Farmers'],
-      ['📍',s.districts,'Districts covered'],
-      ['📢',s.announcements,'Announcements'],
+      ['👥',s.total_users,t('admin.totalUsers')],
+      ['🌾',s.farmers,t('admin.farmers')],
+      ['📍',s.districts,t('admin.districts')],
+      ['📢',s.announcements,t('admin.announcements')],
     ].map(([ic,n,l])=>`<div class="col-6 col-md-3"><div class="card stat-card"><div class="card-body text-center">
       <div style="font-size:1.8rem">${ic}</div><div class="fs-4 fw-bold">${n}</div>
       <div class="small text-muted">${l}</div></div></div></div>`).join('');
@@ -42,7 +42,7 @@
   async function loadAnnouncements(){
     const list=await fetchJSON('/api/announcements');
     document.getElementById('annList').innerHTML=
-      '<div class="fw-semibold mb-1">Recent announcements</div>'+
+      '<div class="fw-semibold mb-1">'+esc(t('admin.recentAnn'))+'</div>'+
       list.slice(0,5).map(a=>`<div class="mb-2 border-bottom pb-1"><b>${esc(a.title)}</b><br><span class="text-muted">${esc(a.body).slice(0,80)}…</span></div>`).join('');
   }
 

@@ -7,10 +7,16 @@
     const d=await fetchJSON('/api/crops');
     cropsData=d.crops; soilData=d.soil_types||[];
     renderGrid();
-    document.addEventListener('langchange',()=>{ if(selected) renderGrid(); });
+    document.addEventListener('langchange',()=>{ renderGrid(); if(selected) loadAdvice(selected); });
   }
 
   function cropName(c){ return lang()==='rw'&&c.name_rw?c.name_rw:c.name; }
+  function verdictKey(score){
+    if(score>=75)return 'crops.verdict.high';
+    if(score>=55)return 'crops.verdict.good';
+    if(score>=35)return 'crops.verdict.risk';
+    return 'crops.verdict.no';
+  }
 
   function renderGrid(){
     const grid=document.getElementById('cropGrid');
@@ -41,23 +47,23 @@
         <div class="card-body">
           <div class="text-center mb-3">
             <div style="font-size:2.5rem">${cropsData.find(c=>c.key===key)?.icon||'🌱'}</div>
-            <h5 class="fw-bold">${esc(a.crop)}</h5>
+            <h5 class="fw-bold">${esc(cropName(cropsData.find(c=>c.key===key)||{name:a.crop}))}</h5>
             <div class="fs-4 fw-bold text-success">${a.score}/100</div>
-            <span class="badge bg-success">${esc(a.verdict)}</span>
+            <span class="badge bg-success">${esc(t(verdictKey(a.score)))}</span>
           </div>
           <div class="mb-3">
             <div class="progress" style="height:10px"><div class="progress-bar bg-success" style="width:${a.score}%"></div></div>
           </div>
-          <h6 class="small fw-semibold">Why?</h6>
+          <h6 class="small fw-semibold">${esc(t('crops.why'))}</h6>
           <ul class="small">${(a.reasons||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
-          <h6 class="small fw-semibold">Requirements</h6>
+          <h6 class="small fw-semibold">${esc(t('crops.requirements'))}</h6>
           <ul class="small text-muted">
-            <li>Rain: ${req.season_mm||'—'}</li>
-            <li>Temp: ${req.temp_min_c}–${req.temp_max_c}°C</li>
-            <li>Duration: ~${req.duration_days} days</li>
-            <li>Soil: ${req.soil||'—'}</li>
+            <li>${esc(t('crops.rain'))}: ${req.season_mm||'—'}</li>
+            <li>${esc(t('crops.temp'))}: ${req.temp_min_c}–${req.temp_max_c}°C</li>
+            <li>${esc(t('crops.duration'))}: ~${req.duration_days} days</li>
+            <li>${esc(t('crops.soil'))}: ${req.soil||'—'}</li>
           </ul>
-          <h6 class="small fw-semibold">Suggested calendar</h6>
+          <h6 class="small fw-semibold">${esc(t('crops.calendar'))}</h6>
           <table class="table table-sm small mb-0">
             ${[['Land prep',cal.land_preparation],['Planting',cal.planting],['Fertilize',cal.fertilizer],['Weeding',cal.weeding],['Harvest',cal.harvest]]
               .map(([k,v])=>`<tr><td class="text-muted">${k}</td><td>${esc(v||'—')}</td></tr>`).join('')}

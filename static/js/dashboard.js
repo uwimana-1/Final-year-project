@@ -99,18 +99,18 @@
 
   function renderActivities(a){
     const box=document.getElementById('activityBox');
-    const acts=[];
     const m=new Date().getMonth()+1;
-    // generic seasonal activities
-    if(m>=2&&m<=4) acts.push('🌱 Land preparation and planting for the long rains');
-    if(m>=5&&m<=6) acts.push('🌿 Weeding and top-dressing young crops');
-    if(m>=7&&m<=8) acts.push('💧 Dry-season: irrigation and moisture conservation');
-    if(m>=9&&m<=10) acts.push('🌾 Land preparation for the short rains');
-    if(m>=11&&m<=1) acts.push('🧺 Harvesting and post-harvest handling');
+    let key=null;
+    if(m>=2&&m<=4) key='act.p1';
+    else if(m>=5&&m<=6) key='act.p2';
+    else if(m>=7&&m<=8) key='act.p3';
+    else if(m>=9&&m<=10) key='act.p4';
+    else key='act.p5';
+    const acts=[t(key)];
     const alerts=(a.alerts||[]).slice(0,3);
     let html=acts.map(x=>`<div class="d-flex gap-2 mb-2"><span>✓</span><span>${esc(x)}</span></div>`).join('');
     if(alerts.length){
-      html+='<hr><div class="fw-semibold small mb-1">Alerts</div>'+
+      html+=`<hr><div class="fw-semibold small mb-1">${esc(t('act.alerts'))}</div>`+
         alerts.map(al=>`<div class="alert alert-warning small py-1 px-2 mb-1">${esc(al.message)}</div>`).join('');
     }
     box.innerHTML=html||'<p class="text-muted small">No specific activities — see Season Advisor.</p>';

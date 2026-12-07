@@ -24,10 +24,10 @@
             </div>
             <h6 class="fw-bold">${esc(title(a))}</h6>
             <p class="small text-muted">${esc(summary(a))}</p>
-            <button class="btn btn-sm btn-outline-success" onclick="toggleArticle(${i})" data-i18n="know.read">Read more</button>
+            <button class="btn btn-sm btn-outline-success" onclick="toggleArticle(${i})">${esc(t('know.read'))}</button>
             <div id="art-${i}" class="d-none mt-3">
               <ul class="small">${(a.body||[]).map(b=>`<li class="mb-1">${esc(b)}</li>`).join('')}</ul>
-              ${(a.tips||[]).length?`<div class="alert alert-light small mb-0"><b>Tips:</b><ul class="mb-0">${a.tips.map(tip=>`<li>${esc(tip)}</li>`).join('')}</ul></div>`:''}
+              ${(a.tips||[]).length?`<div class="alert alert-light small mb-0"><b>${esc(t('know.tips'))}:</b><ul class="mb-0">${a.tips.map(tip=>`<li>${esc(tip)}</li>`).join('')}</ul></div>`:''}
             </div>
           </div>
         </div>

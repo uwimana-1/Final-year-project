@@ -1,6 +1,46 @@
 /* Season Advisor page */
 (function(){
   let chart;
+  const MONTHS_RW=['Mutarama','Gashyantare','Werurwe','Mata','Gicurasi','Kamena',
+    'Nyakanga','Kanama','Nzeri','Ukwakira','Ugushyingo','Ukubo'];
+  const ALERT_RW={
+    heavy_rain:'Imbura nyinshi izaza - ntukore umurima, reba ko amazi atagirwa.',
+    drought:'Ikora ryamazi make rimaze kumara - reba ibisubizo byubuhanga bwubutaka.',
+    dry_spell:'Igihe kirekire cyibirahenge kizaza mu 메시 7.',
+    planting:'Igihe kirashishikariza gutera kongera n\'ingamba za Meeeteo Rwanda.'
+  };
+  function rwMonth(s){
+    if(LANG!=='rw') return s;
+    return s.replace(/\b[A-Z][a-z]+\b/g,m=>{
+      const i=['January','February','March','April','May','June','July','August','September','October','November','December'].indexOf(m);
+      return i>=0?MONTHS_RW[i]:m;
+    });
+  }
+  const PHASE_RW={
+    'Dry season (short dry spell)':'Igihe cy\'amazi make (igihe gito)',
+    'Dry-to-rains transition':'Igihe cyo guhinduka',
+    'Long rainy season begins':'Imbura ndende iramanzi',
+    'Long rainy season (peak)':'Imbura ndende (iryinshi)',
+    'Long rainy season (late)':'Imbura ndende (kintiganya)',
+    'Early dry season':'Igihe cy\'amazi make (gitangiza)',
+    'Dry season':'Igihe cy\'amazi make',
+    'Short rains approach':'Imbura ngufi iraza',
+    'Short rainy season begins':'Imbura ngufi iramanzi',
+    'Short rainy season':'Imbura ngufi',
+    'Short rains / transition':'Imbura ngufi / guhinduka',
+    'Wet season':'Igihe cy\'imbura',
+    'Moderate rains':'Imbura isanzwe',
+    'Dry-to-wet transition':'Igihe cyo guhinduka'
+  };
+  function phaseText(p){
+    return (LANG==='rw'&&PHASE_RW[p])?PHASE_RW[p]:(p||'—');
+  }
+  function alertText(al){
+    if(LANG==='rw'&&ALERT_RW[al.type]){
+      return ALERT_RW[al.type]+(al.date?' ('+rwMonth(al.date)+')':'');
+    }
+    return esc(al.message||'')+(al.date?' <span class="text-muted small">('+esc(al.date)+')</span>':'');
+  }
   document.addEventListener('DOMContentLoaded',()=>{
     document.getElementById('runAdvice').onclick=run;
     run();
@@ -27,10 +67,12 @@
     document.getElementById('advDisclaimer').textContent=a.disclaimer||'';
 
     const p=a.current_phase||{}, r=a.drought_risk||{}, h=a.recent_observed||{}, f=a.forecast_7d||{};
-    document.getElementById('phaseName').textContent=p.phase||'—';
+    document.getElementById('phaseName').textContent=phaseText(p.phase);
     document.getElementById('phaseBasis').textContent =
       p.basis==='climatology' ? `Normal rain ~${p.normal_rain_mm} mm/mo, ~${p.normal_tmean}°C` : 'Estimated seasonal model';
-    document.getElementById('droughtLevel').innerHTML=badge(r.level||'low');
+    const lvl=(r.level||'low').toLowerCase();
+    document.getElementById('droughtLevel').innerHTML=
+      `<span class="badge ${lvl==='high'?'badge-risk-high':lvl==='moderate'?'badge-risk-moderate':'badge-risk-low'}">${esc(t('adv.risk.'+lvl))}</span>`;
     document.getElementById('droughtFactors').textContent=(r.factors||[]).join(' ');
     document.getElementById('rainSummary').textContent =
       h.total_rain_mm!=null ? `${h.total_rain_mm} mm / ${h.period_days}d observed` : '—';
@@ -42,13 +84,13 @@
     const alerts=a.alerts||[];
     ul.innerHTML = alerts.length? alerts.map(al=>{
       const cls={heavy_rain:'alert-heavy',drought:'alert-drought',dry_spell:'alert-drought',planting:'alert-plant'}[al.type]||'alert-forecast';
-      return `<li class="list-group-item ${cls}">${esc(al.message)}${al.date?' <span class="text-muted small">('+esc(al.date)+')</span>':''}</li>`;
-    }).join('') : '<li class="list-group-item text-muted">No active alerts.</li>';
+      return `<li class="list-group-item ${cls}">${alertText(al)}</li>`;
+    }).join('') : `<li class="list-group-item text-muted">${esc(t('adv.noAlerts'))}</li>`;
 
     // windows
     const wb=document.getElementById('windowsBody');
     wb.innerHTML=(a.planting_windows||[]).map(w=>
-      `<tr><td>${esc(w.season)}</td><td>${esc(w.prepare)}</td><td class="fw-semibold text-success">${esc(w.plant)}</td><td>${esc(w.harvest)}</td></tr>`).join('');
+      `<tr><td>${esc(w.season)}</td><td>${esc(rwMonth(w.prepare))}</td><td class="fw-semibold text-success">${esc(rwMonth(w.plant))}</td><td>${esc(rwMonth(w.harvest))}</td></tr>`).join('');
 
     // sources
     const s=a.sources||{}, ft=a.fetched_at||{};

@@ -13,6 +13,12 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body class="auth-body">
+<div class="position-fixed top-0 end-0 p-3" style="z-index:1050">
+  <select class="form-select form-select-sm lang-switch shadow" style="width:auto">
+    <option value="en">English</option>
+    <option value="rw">Kinyarwanda</option>
+  </select>
+</div>
 <div class="container">
   <div class="row justify-content-center align-items-center min-vh-100">
     <div class="col-md-6 col-lg-5">
