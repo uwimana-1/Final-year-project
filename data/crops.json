@@ -1,0 +1,331 @@
+{
+  "crops": [
+    {
+      "key": "maize",
+      "name": "Maize",
+      "name_rw": "Ifurda",
+      "category": "Cereal",
+      "icon": "🌽",
+      "description": "Rwanda's most widely grown cereal. Needs warm temperatures and well-distributed rain; sensitive to drought during flowering.",
+      "description_rw": "Ifurda ni igihingwa kinini mu Rwanda.",
+      "requirements": {
+        "rain_min_mm": 400,
+        "rain_max_mm": 900,
+        "temp_min_c": 15,
+        "temp_max_c": 30,
+        "season_mm": "500-800 mm per season",
+        "duration_days": 120,
+        "soil": "Deep, well-drained loam"
+      },
+      "soils": [
+        "loam",
+        "sandy_loam",
+        "clay_loam"
+      ],
+      "best_seasons": [
+        "Long rains (Mar-May)",
+        "Short rains (Oct-Dec)"
+      ],
+      "tips": [
+        "Plant at the onset of rains; avoid waterlogging.",
+        "Apply basal fertilizer at planting and top-dress at knee-height.",
+        "Rotate with legumes to restore soil nitrogen."
+      ]
+    },
+    {
+      "key": "beans",
+      "name": "Common Beans",
+      "name_rw": "Ibishyimbo",
+      "category": "Legume",
+      "icon": "🫘",
+      "description": "Important protein source and soil-improving legume. Performs well in Rwanda's highlands; avoid waterlogging.",
+      "description_rw": "Ibishyimbo ni inyama nziza.",
+      "requirements": {
+        "rain_min_mm": 300,
+        "rain_max_mm": 700,
+        "temp_min_c": 14,
+        "temp_max_c": 27,
+        "season_mm": "400-600 mm per season",
+        "duration_days": 90,
+        "soil": "Well-drained loam or clay loam"
+      },
+      "soils": [
+        "loam",
+        "clay_loam",
+        "silt_loam"
+      ],
+      "best_seasons": [
+        "Long rains (Mar-May)",
+        "Short rains (Oct-Dec)"
+      ],
+      "tips": [
+        "Use certified seed; treat with fungicide before planting.",
+        "Weed twice: at 2 and 5 weeks after emergence.",
+        "Avoid harvesting when pods are wet to prevent mould."
+      ]
+    },
+    {
+      "key": "irish_potato",
+      "name": "Irish Potato",
+      "name_rw": "Amasaka",
+      "category": "Tuber",
+      "icon": "🥔",
+      "description": "High-value cash crop suited to Rwanda's cool highlands. Sensitive to late blight and needs steady moisture.",
+      "description_rw": "Amasaka ni igihingwa cy'igihugu.",
+      "requirements": {
+        "rain_min_mm": 500,
+        "rain_max_mm": 1000,
+        "temp_min_c": 10,
+        "temp_max_c": 24,
+        "season_mm": "600-800 mm per season",
+        "duration_days": 120,
+        "soil": "Loose, well-aerated loam"
+      },
+      "soils": [
+        "loam",
+        "sandy_loam",
+        "volcanic"
+      ],
+      "best_seasons": [
+        "Long rains (Mar-May)",
+        "Short rains (Sep-Dec)"
+      ],
+      "tips": [
+        "Plant whole or cut seed tubers with 2-3 eyes.",
+        "Hill soil around plants twice during growth.",
+        "Scout regularly for late blight; remove infected leaves."
+      ]
+    },
+    {
+      "key": "rice",
+      "name": "Rice",
+      "name_rw": "Uruvanga",
+      "category": "Cereal",
+      "icon": "🍚",
+      "description": "Grown in irrigated lowlands (Akagera, Rusizi). Requires abundant standing water for much of its cycle.",
+      "description_rw": "Uruvanga ruterwa mu mirimo.",
+      "requirements": {
+        "rain_min_mm": 1000,
+        "rain_max_mm": 2500,
+        "temp_min_c": 20,
+        "temp_max_c": 35,
+        "season_mm": "1000-1500 mm + irrigation",
+        "duration_days": 130,
+        "soil": "Clay loam, poorly drained"
+      },
+      "soils": [
+        "clay_loam",
+        "clay",
+        "alluvial"
+      ],
+      "best_seasons": [
+        "Long rains (Mar-May)"
+      ],
+      "tips": [
+        "Keep 5-10 cm standing water from tillering to flowering.",
+        "Control weeds early; rice competes poorly with weeds.",
+        "Drain field 10 days before harvest."
+      ]
+    },
+    {
+      "key": "wheat",
+      "name": "Wheat",
+      "name_rw": "Ubuhe",
+      "category": "Cereal",
+      "icon": "🌾",
+      "description": "Cool-season cereal promoted in Rwanda's highlands. Needs frost-free cool temperatures and moderate rain.",
+      "description_rw": "Ubuhe bwiyoboka mu Rwanda.",
+      "requirements": {
+        "rain_min_mm": 300,
+        "rain_max_mm": 600,
+        "temp_min_c": 10,
+        "temp_max_c": 25,
+        "season_mm": "300-500 mm per season",
+        "duration_days": 120,
+        "soil": "Well-drained loam"
+      },
+      "soils": [
+        "loam",
+        "silt_loam",
+        "sandy_loam"
+      ],
+      "best_seasons": [
+        "Long rains (Mar-May)"
+      ],
+      "tips": [
+        "Sow at the start of the long rains at high altitude.",
+        "Apply nitrogen in split doses at tillering and stem extension.",
+        "Watch for rust diseases in humid conditions."
+      ]
+    },
+    {
+      "key": "cassava",
+      "name": "Cassava",
+      "name_rw": "Igitoki",
+      "category": "Tuber",
+      "icon": "🍠",
+      "description": "Drought-tolerant staple crop ideal for drier areas. Slow-growing but reliable under low rainfall.",
+      "description_rw": "Igitoki gitera kwihangana n'ubukana.",
+      "requirements": {
+        "rain_min_mm": 600,
+        "rain_max_mm": 1500,
+        "temp_min_c": 18,
+        "temp_max_c": 32,
+        "season_mm": "600-1200 mm over 12 months",
+        "duration_days": 365,
+        "soil": "Sandy loam, well-drained"
+      },
+      "soils": [
+        "sandy_loam",
+        "loam",
+        "sandy"
+      ],
+      "best_seasons": [
+        "Any - plant at start of rains"
+      ],
+      "tips": [
+        "Plant stem cuttings 15-20 cm long at the onset of rains.",
+        "Hill plants once during establishment.",
+        "Harvest 12-18 months after planting."
+      ]
+    },
+    {
+      "key": "sweet_potato",
+      "name": "Sweet Potato",
+      "name_rw": "Iyoka",
+      "category": "Tuber",
+      "icon": "🍠",
+      "description": "Nutritious, fast-growing tuber tolerant of varied conditions. Popular with smallholders for food security.",
+      "description_rw": "Iyoka ni ifaranga ryiza.",
+      "requirements": {
+        "rain_min_mm": 500,
+        "rain_max_mm": 1200,
+        "temp_min_c": 18,
+        "temp_max_c": 30,
+        "season_mm": "500-800 mm per season",
+        "duration_days": 150,
+        "soil": "Sandy loam, well-drained"
+      },
+      "soils": [
+        "sandy_loam",
+        "loam",
+        "sandy"
+      ],
+      "best_seasons": [
+        "Long rains (Mar-May)",
+        "Short rains (Oct-Dec)"
+      ],
+      "tips": [
+        "Plant vine cuttings 20-30 cm long.",
+        "Vines can be eaten as leafy vegetable before harvest.",
+        "Harvest before full maturity for best taste."
+      ]
+    },
+    {
+      "key": "tomato",
+      "name": "Tomato",
+      "name_rw": "Inyanya",
+      "category": "Vegetable",
+      "icon": "🍅",
+      "description": "High-value vegetable for markets. Needs warm days, moderate nights, and consistent moisture.",
+      "description_rw": "Inyanya ni igihingwa cyiza.",
+      "requirements": {
+        "rain_min_mm": 400,
+        "rain_max_mm": 800,
+        "temp_min_c": 16,
+        "temp_max_c": 30,
+        "season_mm": "400-600 mm per season",
+        "duration_days": 120,
+        "soil": "Rich, well-drained loam"
+      },
+      "soils": [
+        "loam",
+        "silt_loam",
+        "volcanic"
+      ],
+      "best_seasons": [
+        "Long rains (Mar-May)",
+        "Short rains (Sep-Dec)"
+      ],
+      "tips": [
+        "Stake plants to keep fruit off the soil.",
+        "Mulch to conserve moisture and suppress weeds.",
+        "Remove lower leaves to improve air circulation."
+      ]
+    },
+    {
+      "key": "soybean",
+      "name": "Soybean",
+      "name_rw": "Ibishyimbo bya soya",
+      "category": "Legume",
+      "icon": "🫘",
+      "description": "Fast-growing legume for protein and soil improvement. Well adapted to Rwanda's mid-altitudes.",
+      "description_rw": "Soya ni inyama nziza.",
+      "requirements": {
+        "rain_min_mm": 400,
+        "rain_max_mm": 800,
+        "temp_min_c": 18,
+        "temp_max_c": 30,
+        "season_mm": "400-600 mm per season",
+        "duration_days": 100,
+        "soil": "Well-drained loam"
+      },
+      "soils": [
+        "loam",
+        "silt_loam",
+        "clay_loam"
+      ],
+      "best_seasons": [
+        "Long rains (Mar-May)",
+        "Short rains (Sep-Oct)"
+      ],
+      "tips": [
+        "Inoculate seed with rhizobium for better nodulation.",
+        "Harvest when pods are dry and leaves begin to yellow.",
+        "Can be intercropped with maize in row strips."
+      ]
+    }
+  ],
+  "soil_types": [
+    {
+      "key": "loam",
+      "name": "Loam",
+      "name_rw": "Umucuruzo"
+    },
+    {
+      "key": "sandy_loam",
+      "name": "Sandy loam",
+      "name_rw": "Umucuruzo udakingiye"
+    },
+    {
+      "key": "clay_loam",
+      "name": "Clay loam",
+      "name_rw": "Umucuruzo umucyuru"
+    },
+    {
+      "key": "silt_loam",
+      "name": "Silt loam",
+      "name_rw": "Umucuruzo w'isosoki"
+    },
+    {
+      "key": "clay",
+      "name": "Clay",
+      "name_rw": "Umucuruzo murembo"
+    },
+    {
+      "key": "sandy",
+      "name": "Sandy",
+      "name_rw": "Umucuruzo usonongeye"
+    },
+    {
+      "key": "volcanic",
+      "name": "Volcanic",
+      "name_rw": "Umucuruzo w'amajuru"
+    },
+    {
+      "key": "alluvial",
+      "name": "Alluvial",
+      "name_rw": "Umucuruzo w'amazi"
+    }
+  ]
+}

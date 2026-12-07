@@ -37,7 +37,7 @@ Kinyarwanda.
 ## Tech stack
 
 - **Backend:** Python 3.12 + Flask + Flask-SQLAlchemy
-- **Database:** SQLite by default (`backend/instance/agriseason.db`).
+- **Database:** SQLite by default (`instance/agriseason.db`).
   For MySQL/PostgreSQL set `DATABASE_URL`, e.g.
   `mysql+pymysql://user:pass@host/db` (install the matching driver).
 - **Frontend:** Bootstrap 5, vanilla JS, Chart.js, Leaflet.
@@ -47,7 +47,6 @@ Kinyarwanda.
 ## Setup
 
 ```bash
-cd backend
 python -m venv .venv
 .venv\Scripts\activate          # Windows
 pip install -r requirements.txt
@@ -85,7 +84,7 @@ Or use `run.bat` (created in project root) which does this automatically.
 ## Project structure
 
 ```
-backend/
+./
   app.py               # Flask app factory + all routes
   models.py            # User & Announcement models
   weather.py           # Open-Meteo / NASA POWER integration + cache

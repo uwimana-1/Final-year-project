@@ -32,6 +32,7 @@ def create_app(test_config=None):
     if test_config:
         app.config.update(test_config)
 
+    os.makedirs(os.path.join(BASE_DIR, "instance"), exist_ok=True)
     db.init_app(app)
 
     with app.app_context():

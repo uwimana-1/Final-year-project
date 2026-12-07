@@ -1,0 +1,131 @@
+{
+  "articles": [
+    {
+      "id": "soil-prep",
+      "title": "Soil Preparation",
+      "title_rw": "Gutegura umurima",
+      "category": "Soil",
+      "icon": "🪱",
+      "summary": "How to prepare land before planting season.",
+      "summary_rw": "Uko utangiza umurima mbere yo kwera.",
+      "body": [
+        "Clear the field of weeds, stones and crop residues 2-4 weeks before planting.",
+        "Plough or dig to a depth of 20-30 cm to loosen compacted soil and improve aeration.",
+        "Level the field so water does not pool in one area (important for potatoes and vegetables).",
+        "Incorporate well-decomposed manure or compost (5-10 tonnes/ha) to improve soil organic matter.",
+        "Perform a soil test through your local extension office or district agronomist if possible."
+      ],
+      "body_rw": [],
+      "tips": [
+        "Avoid working wet soil - it destroys soil structure.",
+        "Mark contours on slopes to control erosion."
+      ]
+    },
+    {
+      "id": "planting-basics",
+      "title": "Planting Basics",
+      "title_rw": "Kwera ibihingwa",
+      "category": "Planting",
+      "icon": "🌱",
+      "summary": "Correct spacing, depth and timing for sowing.",
+      "summary_rw": "Uko wera ibihingwa neza.",
+      "body": [
+        "Plant at the onset of rains, not before - seeds may rot in dry soil.",
+        "Follow recommended spacing per crop to avoid competition for light, water and nutrients.",
+        "Sow at the correct depth: small seeds shallow (2-3 cm), large seeds deeper (5-10 cm).",
+        "Ensure good seed-soil contact; cover lightly and firm the soil.",
+        "Label or mark rows so you can monitor germination."
+      ],
+      "body_rw": [],
+      "tips": [
+        "Keep unused seed dry and away from rodents.",
+        "Test germination before planting by wrapping seed in a damp cloth for 3 days."
+      ]
+    },
+    {
+      "id": "fertilizer",
+      "title": "Fertilizer Application",
+      "title_rw": "Gushyira ifumbire",
+      "category": "Nutrition",
+      "icon": "🧪",
+      "summary": "When and how to apply fertilizers safely.",
+      "summary_rw": "Igihe n'uburyo bwo gushyira ifumbire.",
+      "body": [
+        "Apply basal fertilizer (e.g., DAP, NPK) at planting, placed 5 cm to the side and below the seed - never directly on seed.",
+        "Top-dress nitrogen (urea or CAN) at knee-height or active tillering stage.",
+        "Always apply fertilizer to moist soil, ideally just before or during rain.",
+        "Do not exceed recommended rates - excess fertilizer burns plants and pollutes water.",
+        "Legumes (beans, soybean) fix their own nitrogen; they need less nitrogen fertilizer."
+      ],
+      "body_rw": [],
+      "tips": [
+        "Store fertilizer in a dry, locked place away from children.",
+        "Follow the 4Rs: Right source, Right rate, Right time, Right place."
+      ]
+    },
+    {
+      "id": "pest-disease",
+      "title": "Pest & Disease Management",
+      "title_rw": "Kurwanya ibihua n'ibyonge",
+      "category": "Protection",
+      "icon": "🐛",
+      "summary": "Identify, monitor and control common crop pests.",
+      "summary_rw": "Kubona no kurwanya ibihua.",
+      "body": [
+        "Inspect crops at least twice a week, especially after rains.",
+        "Common pests in Rwanda: fall armyworm (on maize), bean fly, aphids, whiteflies.",
+        "Common diseases: late blight (potatoes), maize lethal necrosis, cassava mosaic.",
+        "Use resistant varieties where available; rotate crops to break pest cycles.",
+        "Apply pesticides only as a last resort and follow label instructions. Contact your extension officer for identification help."
+      ],
+      "body_rw": [],
+      "tips": [
+        "Remove and destroy heavily infested plants.",
+        "Encourage natural enemies like ladybirds and spiders."
+      ]
+    },
+    {
+      "id": "irrigation",
+      "title": "Water & Irrigation",
+      "title_rw": "Amazi n'ubuhinzi",
+      "category": "Water",
+      "icon": "💧",
+      "summary": "Efficient water use during dry spells.",
+      "summary_rw": "Gukoresha amazi neza.",
+      "body": [
+        "Most crops need 5-7 mm of water per week during vegetative growth.",
+        "Water early morning or late afternoon to reduce evaporation.",
+        "Mulching (grass, leaves, plastic) reduces evaporation by up to 50%.",
+        "Drip irrigation delivers water directly to roots and saves 30-50% water.",
+        "During drought, prioritize seedlings and flowering stage crops."
+      ],
+      "body_rw": [],
+      "tips": [
+        "Harvest rainwater in drums or ponds during rainy season.",
+        "Avoid flooding fields - most crops need moist, not saturated, soil."
+      ]
+    },
+    {
+      "id": "harvesting",
+      "title": "Harvesting & Storage",
+      "title_rw": "Guturwa n'ububiko",
+      "category": "Post-harvest",
+      "icon": "📦",
+      "summary": "When and how to harvest for best quality.",
+      "summary_rw": "Igihe n'uburyo bwo guturwa.",
+      "body": [
+        "Harvest at the right maturity - too early reduces yield, too late risks loss.",
+        "Harvest in dry weather when possible to reduce mould and rot.",
+        "Handle produce gently; bruising reduces market value and shelf life.",
+        "Dry grains to below 13% moisture before storage to prevent weevils and mould.",
+        "Store in clean, dry, ventilated containers; check monthly for pests."
+      ],
+      "body_rw": [],
+      "tips": [
+        "Sort and remove damaged produce before storage.",
+        "Use hermetic bags for grain storage - they kill weevils without chemicals."
+      ]
+    }
+  ],
+  "announcements": []
+}
