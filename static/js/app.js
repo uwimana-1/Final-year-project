@@ -17,6 +17,15 @@ function fmtDate(iso){
   try{ return new Date(iso).toLocaleDateString(); }catch(e){ return iso; }
 }
 
+/* Online/offline indicator */
+function updateOnlineBanner(){
+  const b=document.getElementById('offlineBanner');
+  if(b) b.classList.toggle('d-none', navigator.onLine);
+}
+window.addEventListener('online', updateOnlineBanner);
+window.addEventListener('offline', updateOnlineBanner);
+document.addEventListener('DOMContentLoaded', updateOnlineBanner);
+
 function badge(level){
   const cls = level==='high'?'badge-risk-high':level==='moderate'?'badge-risk-moderate':'badge-risk-low';
   return `<span class="badge ${cls}">${esc(level).toUpperCase()}</span>`;
