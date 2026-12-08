@@ -91,6 +91,11 @@ def admin_required(view):
     return wrapped
 
 
+def valid_coords(lat, lon):
+    return (lat is not None and lon is not None
+            and -90 <= lat <= 90 and -180 <= lon <= 180)
+
+
 def serialize_user(u):
     return {
         "id": u.id, "name": u.name, "phone": u.phone,
@@ -140,8 +145,10 @@ def register_routes(app):
                 if f.get("latitude") and f.get("longitude"):
                     try:
                         lat, lon = float(f["latitude"]), float(f["longitude"])
+                        if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+                            lat, lon = district_coords(district)
                     except ValueError:
-                        pass
+                        lat, lon = district_coords(district)
                 u = User(
                     name=f["name"].strip(), phone=f["phone"].strip(),
                     district=district, province=prov,
@@ -243,10 +250,10 @@ def register_routes(app):
         u = current_user()
         if lat is None or lon is None:
             lat, lon = u.latitude, u.longitude
-        if lat is None or lon is None:
-            return jsonify({"error": "No farm location set. Please update "
-                                     "your profile or register with a "
-                                     "district/GPS location."}), 400
+        if not valid_coords(lat, lon):
+            return jsonify({"error": "No valid farm location set. Please "
+                                     "update your profile or register with "
+                                     "a district/GPS location."}), 400
         try:
             return jsonify(get_weather(lat, lon))
         except WeatherUnavailable as e:
@@ -259,10 +266,10 @@ def register_routes(app):
         u = current_user()
         lat = request.args.get("lat", type=float) or u.latitude
         lon = request.args.get("lon", type=float) or u.longitude
-        if lat is None or lon is None:
-            return jsonify({"error": "No farm location set. Please update "
-                                     "your profile or register with a "
-                                     "district/GPS location."}), 400
+        if not valid_coords(lat, lon):
+            return jsonify({"error": "No valid farm location set. Please "
+                                     "update your profile or register with "
+                                     "a district/GPS location."}), 400
         return jsonify(season_advice(lat, lon))
 
     @app.route("/api/crop-advice")
@@ -273,10 +280,10 @@ def register_routes(app):
         crop = request.args.get("crop", "")
         lat = request.args.get("lat", type=float) or u.latitude
         lon = request.args.get("lon", type=float) or u.longitude
-        if lat is None or lon is None:
-            return jsonify({"error": "No farm location set. Please update "
-                                     "your profile or register with a "
-                                     "district/GPS location."}), 400
+        if not valid_coords(lat, lon):
+            return jsonify({"error": "No valid farm location set. Please "
+                                     "update your profile or register with "
+                                     "a district/GPS location."}), 400
         soil = request.args.get("soil", "")
         result = crop_advice(crop, lat, lon, soil=soil)
         return jsonify(result)

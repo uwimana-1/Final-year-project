@@ -35,6 +35,10 @@ class WeatherUnavailable(Exception):
 def _get(url, params):
     try:
         r = requests.get(url, params=params, timeout=TIMEOUT)
+        if r.status_code == 400:
+            raise WeatherUnavailable(
+                "The farm location coordinates are invalid. Please update "
+                "your profile location and try again.")
         r.raise_for_status()
         return r.json()
     except requests.RequestException as e:
@@ -136,6 +140,11 @@ def _at(seq, i):
     return seq[i] if seq and i < len(seq) else None
 
 
+MONTH_KEYS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN",
+              "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+DAYS_IN_MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+
+
 def get_long_term_climatology(lat, lon):
     """Long-term monthly normals via NASA POWER (if reachable).
 
@@ -147,7 +156,6 @@ def get_long_term_climatology(lat, lon):
             "parameters": "PRECTOT,T2M,T2M_MAX,T2M_MIN",
             "community": "AG",
             "longitude": lon, "latitude": lat,
-            "start": "20010101", "end": "20201231",
             "format": "JSON",
         }
         try:
@@ -155,17 +163,26 @@ def get_long_term_climatology(lat, lon):
                              params=params, timeout=TIMEOUT)
             r.raise_for_status()
             payload = r.json()["properties"]["parameter"]
+            # POWER returns corrected precip as PRECTOTCORR (mm/day average)
+            # and month keys as JAN..DEC. Convert rain to monthly totals.
+            rain = payload.get("PRECTOTCORR") or payload.get("PRECTOT") or {}
+            tmean = payload.get("T2M", {})
+            tmax = payload.get("T2M_MAX", {})
+            tmin = payload.get("T2M_MIN", {})
             monthly = {}
-            for month in payload["PRECTOT"]:
-                monthly[month] = {
-                    "rain_mm": payload["PRECTOT"][month],
-                    "tmean": payload["T2M"][month],
-                    "tmax": payload["T2M_MAX"][month],
-                    "tmin": payload["T2M_MIN"][month],
+            for i, mname in enumerate(MONTH_KEYS):
+                key = f"{i + 1:02d}"
+                rain_day = rain.get(mname)
+                monthly[key] = {
+                    "rain_mm": round(rain_day * DAYS_IN_MONTH[i], 1)
+                               if rain_day is not None else None,
+                    "tmean": tmean.get(mname),
+                    "tmax": tmax.get(mname),
+                    "tmin": tmin.get(mname),
                 }
             return {
-                "source": "NASA POWER climatology 2001-2020 (long-term "
-                          "monthly normals - climatology, not forecast)",
+                "source": "NASA POWER climatology (long-term monthly "
+                          "normals - climatology, not forecast)",
                 "is_forecast": False,
                 "monthly": monthly,
             }
