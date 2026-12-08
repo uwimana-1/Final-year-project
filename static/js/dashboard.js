@@ -155,12 +155,32 @@
   async function initMap(){
     const el=document.getElementById('map');
     if(!el||typeof L==='undefined')return;
-    const lat=user.latitude??-1.94, lon=user.longitude??30.06;
-    farmMap=L.map(el).setView([lat,lon],10);
+    farmMap=L.map(el).setView([-1.94,30.06],8);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(farmMap);
     farmMap.whenReady(()=>farmMap.invalidateSize());
-    moveFarmMarker(lat,lon);
+
+    if(user.latitude!=null&&user.longitude!=null){
+      moveFarmMarker(user.latitude,user.longitude);
+      paintDistrict((user.district||'').trim());
+      farmMap.setView([user.latitude,user.longitude],12);
+      return;
+    }
+
+    // No GPS saved: zoom to the farmer's address (sector/village/district)
+    const addr=[user.village,user.sector,user.district,'Rwanda'].filter(Boolean).join(', ');
     paintDistrict((user.district||'').trim());
+    try{
+      const g=await fetchJSON('/api/geocode?q='+encodeURIComponent(addr));
+      moveFarmMarker(g.lat,g.lon,g.display_name||addr);
+      farmMap.setView([g.lat,g.lon],13);
+    }catch(e){
+      // fall back to district centre if geocoding fails
+      try{
+        const dc=await fetchJSON('/api/district-coords');
+        const c=dc[(user.district||'')];
+        if(c){ moveFarmMarker(c.lat,c.lon,user.district); farmMap.setView([c.lat,c.lon],11); }
+      }catch(e2){}
+    }
   }
 
   async function useMyGps(){

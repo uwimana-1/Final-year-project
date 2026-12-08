@@ -249,6 +249,17 @@ def register_routes(app):
         db.session.commit()
         return jsonify({"ok": True, "latitude": lat, "longitude": lon})
 
+    @app.route("/api/geocode")
+    def api_geocode():
+        from geocode import geocode
+        q = (request.args.get("q") or "").strip()
+        if len(q) < 3:
+            return jsonify({"error": "Query too short."}), 400
+        result = geocode(q)
+        if not result:
+            return jsonify({"error": "Location not found."}), 404
+        return jsonify(result)
+
     @app.route("/api/announcements")
     def api_announcements():
         items = Announcement.query.order_by(Announcement.created_at.desc()).all()

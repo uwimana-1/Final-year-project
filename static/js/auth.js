@@ -68,6 +68,25 @@
       }
     });
 
+    // Geocode sector/village + district to place the marker automatically
+    let geoTimer=null;
+    async function geocodeAddress(){
+      const district=sel.value;
+      const sector=document.querySelector('input[name="sector"]')?.value.trim();
+      const village=document.querySelector('input[name="village"]')?.value.trim();
+      if(!district||(!sector&&!village)) return;
+      const addr=[village,sector,district,'Rwanda'].filter(Boolean).join(', ');
+      try{
+        const g=await fetchJSON('/api/geocode?q='+encodeURIComponent(addr));
+        if(g&&g.lat!=null) setPoint(g.lat,g.lon);
+      }catch(e){ /* keep district centre */ }
+    }
+    ['sector','village'].forEach(n=>{
+      document.querySelector(`input[name="${n}"]`)?.addEventListener('input',()=>{
+        clearTimeout(geoTimer); geoTimer=setTimeout(geocodeAddress,800);
+      });
+    });
+
     document.getElementById('locateBtn')?.addEventListener('click', ()=>{
       if(!navigator.geolocation){ alert('GPS not supported on this device.'); return; }
       navigator.geolocation.getCurrentPosition(
