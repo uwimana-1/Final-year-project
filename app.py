@@ -233,6 +233,22 @@ def register_routes(app):
     def api_knowledge():
         return jsonify(load_json("knowledge.json"))
 
+    @app.route("/api/profile", methods=["POST"])
+    @login_required
+    def api_profile():
+        u = current_user()
+        data = request.get_json(force=True)
+        lat, lon = data.get("latitude"), data.get("longitude")
+        try:
+            lat, lon = float(lat), float(lon)
+        except (TypeError, ValueError):
+            return jsonify({"error": "Invalid coordinates."}), 400
+        if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+            return jsonify({"error": "Coordinates out of range."}), 400
+        u.latitude, u.longitude = lat, lon
+        db.session.commit()
+        return jsonify({"ok": True, "latitude": lat, "longitude": lon})
+
     @app.route("/api/announcements")
     def api_announcements():
         items = Announcement.query.order_by(Announcement.created_at.desc()).all()

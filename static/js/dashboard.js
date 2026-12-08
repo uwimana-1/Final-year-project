@@ -116,38 +116,71 @@
     box.innerHTML=html||'<p class="text-muted small">No specific activities — see Season Advisor.</p>';
   }
 
-  async function initMap(){
-    const el=document.getElementById('map');
-    if(!el||typeof L==='undefined')return;
-    const lat=user.latitude??-1.94, lon=user.longitude??30.06;
-    const map=L.map(el).setView([lat,lon],10);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+  let farmMap, farmMarker, districtLayer=null;
 
-    // Rwanda district boundaries (geoBoundaries / Open Data Rwanda)
+  async function paintDistrict(name){
+    if(!farmMap) return;
     try{
       const geo=await fetchJSON('/api/rwanda-map');
-      const districtName=(user.district||'').trim();
-      const layer=L.geoJSON(geo,{
+      if(districtLayer) farmMap.removeLayer(districtLayer);
+      districtLayer=L.geoJSON(geo,{
         style:f=>({
-          color: f.properties.shapeName===districtName ? '#f0ad4e' : '#1b7a3d',
-          weight: f.properties.shapeName===districtName ? 3 : 1,
-          fillColor: f.properties.shapeName===districtName ? '#fff3cd' : '#d4edda',
-          fillOpacity: f.properties.shapeName===districtName ? .55 : .25,
+          color: f.properties.shapeName===name ? '#f0ad4e' : '#1b7a3d',
+          weight: f.properties.shapeName===name ? 3 : 1,
+          fillColor: f.properties.shapeName===name ? '#fff3cd' : '#d4edda',
+          fillOpacity: f.properties.shapeName===name ? .55 : .25,
         }),
         onEachFeature:(f,l)=>{
           l.bindTooltip(f.properties.shapeName,{sticky:true});
         }
-      }).addTo(map);
+      }).addTo(farmMap);
       // zoom to user's district if known
-      if(districtName){
-        layer.eachLayer(l=>{
-          if(l.feature&&l.feature.properties.shapeName===districtName)
-            map.fitBounds(l.getBounds(),{padding:[20,20]});
+      if(name){
+        districtLayer.eachLayer(l=>{
+          if(l.feature&&l.feature.properties.shapeName===name)
+            farmMap.fitBounds(l.getBounds(),{padding:[20,20]});
         });
       }
     }catch(e){ /* boundaries optional */ }
+  }
 
-    L.marker([lat,lon]).addTo(map).bindPopup(esc(user.district||'Your farm')).openPopup();
+  function moveFarmMarker(lat, lon, label){
+    if(!farmMap) return;
+    if(farmMarker) farmMarker.setLatLng([lat,lon]);
+    else farmMarker=L.marker([lat,lon]).addTo(farmMap);
+    farmMarker.bindPopup(esc(label||user.district||'Your farm')).openPopup();
+    farmMap.setView([lat,lon], farmMap.getZoom()<11?12:farmMap.getZoom());
+  }
+
+  async function initMap(){
+    const el=document.getElementById('map');
+    if(!el||typeof L==='undefined')return;
+    const lat=user.latitude??-1.94, lon=user.longitude??30.06;
+    farmMap=L.map(el).setView([lat,lon],10);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(farmMap);
+    farmMap.whenReady(()=>farmMap.invalidateSize());
+    moveFarmMarker(lat,lon);
+    paintDistrict((user.district||'').trim());
+  }
+
+  async function useMyGps(){
+    const btn=document.getElementById('useGps');
+    const status=document.getElementById('gpsStatus');
+    if(!navigator.geolocation){ status.textContent=t('dash.gpsFail'); return; }
+    btn.disabled=true;
+    navigator.geolocation.getCurrentPosition(async p=>{
+      const lat=p.coords.latitude, lon=p.coords.longitude;
+      try{
+        await fetchJSON('/api/profile',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({latitude:lat,longitude:lon})});
+        user.latitude=lat; user.longitude=lon;
+        moveFarmMarker(lat,lon,'Your farm (GPS)');
+        status.textContent=`${t('dash.gpsSaved')} (${lat.toFixed(4)}, ${lon.toFixed(4)})`;
+        loadWeather(); loadAdvice();
+      }catch(e){ status.textContent=t('dash.gpsFail')+' '+e.message; }
+      btn.disabled=false;
+    },()=>{ status.textContent=t('dash.gpsFail'); btn.disabled=false; },
+      {enableHighAccuracy:true, timeout:15000});
   }
 
   async function loadAnnouncements(){
@@ -169,5 +202,6 @@
     }
     initMap(); loadWeather(); loadAnnouncements();
     document.getElementById('refreshWeather').onclick=loadWeather;
+    document.getElementById('useGps').onclick=useMyGps;
   });
 })();
