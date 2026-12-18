@@ -72,6 +72,7 @@ def login_required(view):
     @wraps(view)
     def wrapped(*a, **kw):
         if current_user() is None:
+            flash("Please sign in to continue.", "info")
             return redirect(url_for("login"))
         return view(*a, **kw)
     return wrapped
@@ -84,6 +85,7 @@ def admin_required(view):
     def wrapped(*a, **kw):
         u = current_user()
         if u is None:
+            flash("Please sign in to continue.", "info")
             return redirect(url_for("login"))
         if u.role != "admin":
             abort(403)

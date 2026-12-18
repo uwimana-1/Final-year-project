@@ -31,6 +31,17 @@
             <p class="text-muted" data-i18n="auth.tagline">Smart farming decisions for every Rwandan farmer</p>
           </div>
 
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for cat, msg in messages %}
+                <div class="alert alert-{{ cat }} alert-dismissible fade show py-2 small" role="alert">
+                  {{ msg }}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+
           <ul class="nav nav-pills nav-fill mb-4" id="authTabs">
             <li class="nav-item"><button class="nav-link {{ 'active' if mode=='login' }}" data-bs-toggle="pill" data-bs-target="#loginPane" data-i18n="auth.login">Login</button></li>
             <li class="nav-item"><button class="nav-link {{ 'active' if mode=='register' }}" data-bs-toggle="pill" data-bs-target="#registerPane" data-i18n="auth.register">Register</button></li>
@@ -48,6 +59,7 @@
                   <input type="password" name="password" class="form-control" required>
                 </div>
                 <button class="btn btn-success w-100 py-2" data-i18n="auth.login">Login</button>
+                <p class="small text-muted text-center mt-2 mb-0" data-i18n="auth.newHere">New farmer? Tap <b>Register</b> above to create an account.</p>
               </form>
             </div>
 
