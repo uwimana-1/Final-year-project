@@ -56,6 +56,15 @@
           </div>
           <h6 class="small fw-semibold">${esc(t('crops.why'))}</h6>
           <ul class="small">${(a.reasons||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+          ${a.notes?`
+          <h6 class="small fw-semibold">${esc(t('crops.cropGuide'))}</h6>
+          <ul class="small">
+            <li><b>${esc(t('crops.irrigation'))}:</b> ${esc(a.notes.irrigation||'—')}</li>
+            <li><b>${esc(t('crops.intercrop'))}:</b> ${esc(a.notes.intercrop||'—')}</li>
+            <li><b>${esc(t('crops.market'))}:</b> ${esc(a.notes.market||'—')}</li>
+          </ul>`:''}
+          ${(a.best_seasons&&a.best_seasons.length)?`
+          <p class="small text-muted mb-1"><b>${esc(t('crops.bestSeasons'))}:</b> ${a.best_seasons.map(esc).join(' • ')}</p>`:''}
           <h6 class="small fw-semibold">${esc(t('crops.requirements'))}</h6>
           <ul class="small text-muted">
             <li>${esc(t('crops.rain'))}: ${req.season_mm||'—'}</li>
@@ -63,6 +72,9 @@
             <li>${esc(t('crops.duration'))}: ~${req.duration_days} days</li>
             <li>${esc(t('crops.soil'))}: ${req.soil||'—'}</li>
           </ul>
+          ${(a.tips&&a.tips.length)?`
+          <h6 class="small fw-semibold">${esc(t('crops.tipsForCrop'))}</h6>
+          <ul class="small">${a.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
           <h6 class="small fw-semibold">${esc(t('crops.calendar'))}</h6>
           <table class="table table-sm small mb-0">
             ${[['Land prep',cal.land_preparation],['Planting',cal.planting],['Fertilize',cal.fertilizer],['Weeding',cal.weeding],['Harvest',cal.harvest]]

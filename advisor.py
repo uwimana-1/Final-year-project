@@ -270,6 +270,113 @@ def season_advice(lat, lon):
 
 # ---------------------------------------------------------------- crops
 
+# Crop-specific guidance: irrigation demand, intercropping partners,
+# market outlook and the months when planting is normally done in Rwanda.
+CROP_NOTES = {
+    "maize": {
+        "irrigation": "Needed during flowering and grain-fill if rains fail",
+        "intercrop": "Beans, soybeans, groundnuts",
+        "market": "Stable demand - sold to traders and millers year-round",
+        "plant_months": [2, 3, 9, 10],
+    },
+    "beans": {
+        "irrigation": "Light - water stress at flowering causes flower drop",
+        "intercrop": "Maize, sorghum, cassava",
+        "market": "Very strong - daily demand in every market",
+        "plant_months": [2, 3, 9, 10],
+    },
+    "irish_potato": {
+        "irrigation": "High - needs steady moisture, wilts quickly in dry spells",
+        "intercrop": "Beans, maize on ridges",
+        "market": "High-value cash crop - good prices in urban markets",
+        "plant_months": [2, 3, 8, 9],
+    },
+    "rice": {
+        "irrigation": "Continuous standing water required - not rain-fed",
+        "intercrop": "Fish in paddies; none in-field",
+        "market": "Sold to millers and traders; needs irrigation scheme",
+        "plant_months": [1, 2, 10, 11],
+    },
+    "wheat": {
+        "irrigation": "Low - cool-season rain is usually enough",
+        "intercrop": "Beans, field peas",
+        "market": "Growing demand from bakeries; check local buyers first",
+        "plant_months": [2, 3],
+    },
+    "cassava": {
+        "irrigation": "None - among the most drought-tolerant crops",
+        "intercrop": "Beans, groundnuts between rows",
+        "market": "Staple - steady local demand, processing adds value",
+        "plant_months": [3, 4, 10, 11],
+    },
+    "sweet_potato": {
+        "irrigation": "Low - tolerates dry spells well",
+        "intercrop": "Beans, maize",
+        "market": "Staple plus vines as vegetable; local sales",
+        "plant_months": [2, 3, 9, 10],
+    },
+    "tomato": {
+        "irrigation": "Moderate-high - irregular watering causes blossom-end rot",
+        "intercrop": "Onions, cabbage in separate beds",
+        "market": "High-value but perishable - sell quickly",
+        "plant_months": [2, 3, 8, 9],
+    },
+    "soybean": {
+        "irrigation": "Light - drought at flowering reduces pod set",
+        "intercrop": "Maize strips, cassava",
+        "market": "Growing demand for feed and oil processors",
+        "plant_months": [2, 3, 9, 10],
+    },
+    "sorghum": {
+        "irrigation": "None - very drought-tolerant",
+        "intercrop": "Groundnuts, beans",
+        "market": "Local demand for flour, porridge and beer",
+        "plant_months": [2, 3, 9, 10],
+    },
+    "finger_millet": {
+        "irrigation": "None - thrives in dry areas",
+        "intercrop": "Beans, cassava",
+        "market": "Traditional staple - local and regional demand",
+        "plant_months": [2, 3, 9, 10],
+    },
+    "banana": {
+        "irrigation": "Moderate - mulch heavily to hold moisture",
+        "intercrop": "Coffee, beans in early years",
+        "market": "Year-round sales; 'imvugara' dessert bananas fetch good prices",
+        "plant_months": [9, 10, 11],
+    },
+    "coffee": {
+        "irrigation": "Low - rain-fed at 800-2000 m altitude",
+        "intercrop": "Bananas as shade, beans",
+        "market": "Export crop - contracts via cooperatives",
+        "plant_months": [3, 4, 5],
+    },
+    "tea": {
+        "irrigation": "Low - grown on misty high ridges",
+        "intercrop": "None recommended once established",
+        "market": "Sold through tea factories under contract",
+        "plant_months": [3, 4, 5],
+    },
+    "onion": {
+        "irrigation": "Moderate - steady moisture for bulb formation",
+        "intercrop": "Cabbage, carrots in rotation",
+        "market": "High-value - strong urban demand year-round",
+        "plant_months": [2, 3, 8, 9],
+    },
+    "carrot": {
+        "irrigation": "Moderate - dry soil causes woody, bitter roots",
+        "intercrop": "Onions, cabbage in rotation",
+        "market": "Good local demand; quick turnover",
+        "plant_months": [2, 3, 8, 9],
+    },
+    "groundnut": {
+        "irrigation": "Low - drought-tolerant legume",
+        "intercrop": "Maize, sorghum, cassava",
+        "market": "Local demand for seed, food and oil",
+        "plant_months": [2, 3, 9, 10],
+    },
+}
+
 CROP_MONTH_OFFSET = {
     # months before the rains when land prep should start (approx.)
     "maize": {"prep_months_before": 1, "growth_months": 4},
@@ -353,6 +460,20 @@ def crop_advice(crop_key, lat, lon, soil=""):
                        "choice, but it can still be grown with care.")
 
     score = max(0, min(100, score))
+
+    # Crop-specific season fit: is now a normal planting month for this crop?
+    notes = CROP_NOTES.get(crop_key, {})
+    plant_months = notes.get("plant_months", [])
+    season_fit = month in plant_months if plant_months else None
+    if season_fit is True:
+        score = min(100, score + 8)
+        reasons.append(f"Now (month {month}) is within this crop's normal "
+                       "planting period in Rwanda.")
+    elif season_fit is False:
+        score = max(0, score - 8)
+        reasons.append("Now is outside this crop's usual planting months - "
+                       "planting now is riskier.")
+
     if score >= 75:
         verdict = "Highly suitable now"
     elif score >= 55:
@@ -377,6 +498,10 @@ def crop_advice(crop_key, lat, lon, soil=""):
         "requirements": req,
         "current_phase": phase,
         "planting_calendar": cal,
+        "best_seasons": crop.get("best_seasons", []),
+        "tips": crop.get("tips", []),
+        "notes": notes,
+        "season_fit": season_fit,
         "disclaimer": ("This is an advisory recommendation based on "
                        "climatology and seasonal patterns, not a guarantee "
                        "of yield."),
