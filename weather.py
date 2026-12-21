@@ -136,6 +136,30 @@ def get_recent_history(lat, lon, days=30):
     return _cached("history", lat, lon, fetch)
 
 
+def get_elevation(lat, lon):
+    """Site elevation in metres via Open-Meteo elevation API (cached)."""
+    def fetch():
+        try:
+            data = _get("https://api.open-meteo.com/v1/elevation",
+                        {"latitude": lat, "longitude": lon})
+            if data.get("elevation"):
+                return data["elevation"][0]
+        except WeatherUnavailable:
+            pass
+        return None
+    return _elev_cached(lat, lon, fetch)
+
+
+def _elev_cached(lat, lon, fn):
+    key = ("elevation", round(lat, 2), round(lon, 2))
+    hit = _cache.get(key)
+    if hit and time.time() - hit[0] < CACHE_TTL["forecast"]:
+        return hit[1]
+    data = fn()
+    _cache[key] = (time.time(), data)
+    return data
+
+
 def _at(seq, i):
     return seq[i] if seq and i < len(seq) else None
 

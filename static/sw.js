@@ -4,7 +4,7 @@
  *  - Pages & API GETs: network-first, fall back to cache when offline.
  *  - Never cache authenticated POST/PUT/DELETE.
  */
-const VERSION = 'agriseason-v1';
+const VERSION = 'agriseason-v2';
 const STATIC_CACHE = VERSION + '-static';
 const PAGE_CACHE = VERSION + '-pages';
 

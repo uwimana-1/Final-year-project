@@ -30,7 +30,10 @@
         "Plant at the onset of rains; avoid waterlogging.",
         "Apply basal fertilizer at planting and top-dress at knee-height.",
         "Rotate with legumes to restore soil nitrogen."
-      ]
+      ],
+      "altitude_m": "1000-2000",
+      "pests": "Fall armyworm, stem borers, grey leaf spot",
+      "fertilizer": "DAP at planting + urea top-dress at knee-height"
     },
     {
       "key": "beans",
@@ -62,7 +65,10 @@
         "Use certified seed; treat with fungicide before planting.",
         "Weed twice: at 2 and 5 weeks after emergence.",
         "Avoid harvesting when pods are wet to prevent mould."
-      ]
+      ],
+      "altitude_m": "1500-2500",
+      "pests": "Angular leaf spot, bean fly, root rots",
+      "fertilizer": "Moderate - legume fixes nitrogen; P and K at planting"
     },
     {
       "key": "irish_potato",
@@ -94,7 +100,10 @@
         "Plant whole or cut seed tubers with 2-3 eyes.",
         "Hill soil around plants twice during growth.",
         "Scout regularly for late blight; remove infected leaves."
-      ]
+      ],
+      "altitude_m": "2000-3500",
+      "pests": "Late blight (most serious), tuber moth, nematodes",
+      "fertilizer": "High - well-rotted manure + NPK at ridging"
     },
     {
       "key": "rice",
@@ -125,7 +134,10 @@
         "Keep 5-10 cm standing water from tillering to flowering.",
         "Control weeds early; rice competes poorly with weeds.",
         "Drain field 10 days before harvest."
-      ]
+      ],
+      "altitude_m": "<1200",
+      "pests": "Stem borers, rice blast, weeds",
+      "fertilizer": "High - nitrogen split doses + P at transplanting"
     },
     {
       "key": "wheat",
@@ -156,7 +168,10 @@
         "Sow at the start of the long rains at high altitude.",
         "Apply nitrogen in split doses at tillering and stem extension.",
         "Watch for rust diseases in humid conditions."
-      ]
+      ],
+      "altitude_m": "2000-3500",
+      "pests": "Yellow rust, leaf rust, aphids",
+      "fertilizer": "Moderate - N at tillering and stem extension"
     },
     {
       "key": "cassava",
@@ -187,7 +202,10 @@
         "Plant stem cuttings 15-20 cm long at the onset of rains.",
         "Hill plants once during establishment.",
         "Harvest 12-18 months after planting."
-      ]
+      ],
+      "altitude_m": "1000-1800",
+      "pests": "Cassava mosaic virus, bacterial blight, mealybug",
+      "fertilizer": "Low - manure at planting; avoid excess N"
     },
     {
       "key": "sweet_potato",
@@ -219,7 +237,10 @@
         "Plant vine cuttings 20-30 cm long.",
         "Vines can be eaten as leafy vegetable before harvest.",
         "Harvest before full maturity for best taste."
-      ]
+      ],
+      "altitude_m": "1400-2200",
+      "pests": "Weevils, scab, sweetpotato fly",
+      "fertilizer": "Low-moderate - compost at planting"
     },
     {
       "key": "tomato",
@@ -251,7 +272,10 @@
         "Stake plants to keep fruit off the soil.",
         "Mulch to conserve moisture and suppress weeds.",
         "Remove lower leaves to improve air circulation."
-      ]
+      ],
+      "altitude_m": "1400-2200",
+      "pests": "Early/late blight, bacterial wilt, fruitworm",
+      "fertilizer": "High - compost + NPK every 2-3 weeks"
     },
     {
       "key": "soybean",
@@ -283,7 +307,10 @@
         "Inoculate seed with rhizobium for better nodulation.",
         "Harvest when pods are dry and leaves begin to yellow.",
         "Can be intercropped with maize in row strips."
-      ]
+      ],
+      "altitude_m": "1400-2000",
+      "pests": "Rust, pod borer, aphids",
+      "fertilizer": "Low-moderate - rhizobium inoculant more valuable than N"
     },
     {
       "key": "sorghum",
@@ -315,7 +342,10 @@
         "Thin to one plant per hill after emergence.",
         "Birds are the main pest - scare them off or net the field.",
         "Harvest when grains are hard; dry fully before threshing."
-      ]
+      ],
+      "altitude_m": "1200-1800",
+      "pests": "Shoot fly, midge, grain mould",
+      "fertilizer": "Low - N at planting; avoid excess"
     },
     {
       "key": "finger_millet",
@@ -347,7 +377,10 @@
         "Broadcast seed at onset of rains or plant in rows.",
         "Weed early; millet competes poorly with weeds.",
         "Harvest heads when grains harden, then dry on mats."
-      ]
+      ],
+      "altitude_m": "1400-2200",
+      "pests": "Head smut, shoot fly",
+      "fertilizer": "Low - small dose of N at tillering"
     },
     {
       "key": "banana",
@@ -378,7 +411,10 @@
         "Plant healthy suckers 2-3 m apart in a field.",
         "Mulch heavily with grass to keep moisture and suppress weeds.",
         "Remove old leaves and watch for banana weevil and Xanthomonas wilt."
-      ]
+      ],
+      "altitude_m": "1400-2000",
+      "pests": "Banana weevil, Xanthomonas wilt, nematodes",
+      "fertilizer": "High - manure + potassium for bunch quality"
     },
     {
       "key": "coffee",
@@ -409,7 +445,10 @@
         "Plant grafted/selected seedlings at start of long rains.",
         "Prune regularly and mulch with grass or prunings.",
         "Watch for coffee berry disease in wet periods."
-      ]
+      ],
+      "altitude_m": "1700-2200",
+      "pests": "Coffee berry disease, leaf rust, coffee wilt",
+      "fertilizer": "Moderate - NPK + organic manure, split doses"
     },
     {
       "key": "tea",
@@ -440,7 +479,10 @@
         "Plant vegetative cuttings in well-prepared beds.",
         "Pluck two leaves and a bud regularly once bushes mature.",
         "Apply fertilizer in split doses during the rains."
-      ]
+      ],
+      "altitude_m": "1800-2400",
+      "pests": "Tea mosquito bug, blister blight, nematodes",
+      "fertilizer": "Moderate-high - NPK blends after pruning"
     },
     {
       "key": "onion",
@@ -472,7 +514,10 @@
         "Transplant seedlings 10-15 cm tall after 6-8 weeks in nursery.",
         "Space 10-15 cm between plants; mulch to conserve moisture.",
         "Harvest when tops fall over; cure bulbs before storage."
-      ]
+      ],
+      "altitude_m": "1500-2500",
+      "pests": "Purple blotch, thrips, downy mildew",
+      "fertilizer": "Moderate - N split doses; avoid late N"
     },
     {
       "key": "carrot",
@@ -504,7 +549,10 @@
         "Sow thinly in rows; thin seedlings to 5-8 cm apart.",
         "Keep soil moist but not waterlogged to avoid cracking.",
         "Harvest when roots are finger-thick, before they become woody."
-      ]
+      ],
+      "altitude_m": "1600-2500",
+      "pests": "Leaf blight, nematodes, wireworms",
+      "fertilizer": "Moderate - compost + P for root development"
     },
     {
       "key": "groundnut",
@@ -536,7 +584,10 @@
         "Plant shelled seeds 5 cm deep, 30 cm apart, at onset of rains.",
         "Hill plants once when flowering starts.",
         "Harvest when leaves yellow; dry pods fully before shelling."
-      ]
+      ],
+      "altitude_m": "1200-1800",
+      "pests": "Early/late leaf spot, rosette virus, aphids",
+      "fertilizer": "Moderate - P essential for pod fill"
     }
   ],
   "soil_types": [

@@ -13,7 +13,8 @@ import json
 import os
 from datetime import datetime, timedelta, timezone
 
-from weather import get_weather, get_recent_history, get_long_term_climatology, WeatherUnavailable
+from weather import (get_weather, get_recent_history, get_long_term_climatology,
+                     get_elevation, WeatherUnavailable)
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
@@ -461,6 +462,34 @@ def crop_advice(crop_key, lat, lon, soil=""):
 
     score = max(0, min(100, score))
 
+    # Altitude suitability: compare site elevation to the crop's range
+    altitude = crop.get("altitude_m", "")
+    try:
+        elev = get_elevation(lat, lon)
+    except Exception:
+        elev = None
+    if elev is not None and altitude:
+        rng = str(altitude).replace("<", "0-")
+        parts = rng.split("-")
+        try:
+            amin, amax = float(parts[0]), float(parts[-1])
+            if amin <= elev <= amax:
+                score = min(100, score + 10)
+                reasons.append(f"Your altitude ({elev:.0f} m) is inside this "
+                               f"crop's preferred range ({altitude} m).")
+            elif elev < amin:
+                score = max(0, score - 10)
+                reasons.append(f"Your site is lower ({elev:.0f} m) than this "
+                               f"crop's preferred range ({altitude} m) - it may "
+                               "struggle in the heat.")
+            else:
+                score = max(0, score - 10)
+                reasons.append(f"Your site is higher ({elev:.0f} m) than this "
+                               f"crop's preferred range ({altitude} m) - expect "
+                               "cooler, wetter conditions.")
+        except (ValueError, IndexError):
+            pass
+
     # Crop-specific season fit: is now a normal planting month for this crop?
     notes = CROP_NOTES.get(crop_key, {})
     plant_months = notes.get("plant_months", [])
@@ -500,6 +529,10 @@ def crop_advice(crop_key, lat, lon, soil=""):
         "planting_calendar": cal,
         "best_seasons": crop.get("best_seasons", []),
         "tips": crop.get("tips", []),
+        "pests": crop.get("pests", ""),
+        "fertilizer": crop.get("fertilizer", ""),
+        "altitude_m": altitude,
+        "elevation_m": elev,
         "notes": notes,
         "season_fit": season_fit,
         "disclaimer": ("This is an advisory recommendation based on "

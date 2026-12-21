@@ -71,7 +71,13 @@
             <li>${esc(t('crops.temp'))}: ${req.temp_min_c}–${req.temp_max_c}°C</li>
             <li>${esc(t('crops.duration'))}: ~${req.duration_days} days</li>
             <li>${esc(t('crops.soil'))}: ${req.soil||'—'}</li>
+            ${a.altitude_m?`<li>${esc(t('crops.altitude'))}: ${esc(a.altitude_m)} m${a.elevation_m!=null?` (yours: ~${Math.round(a.elevation_m)} m)`:''}</li>`:''}
           </ul>
+          ${(a.pests||a.fertilizer)?`
+          <ul class="small text-muted">
+            ${a.pests?`<li><b>${esc(t('crops.pests'))}:</b> ${esc(a.pests)}</li>`:''}
+            ${a.fertilizer?`<li><b>${esc(t('crops.fertilizer'))}:</b> ${esc(a.fertilizer)}</li>`:''}
+          </ul>`:''}
           ${(a.tips&&a.tips.length)?`
           <h6 class="small fw-semibold">${esc(t('crops.tipsForCrop'))}</h6>
           <ul class="small">${a.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
