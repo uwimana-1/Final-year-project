@@ -281,6 +281,14 @@ CROP_MONTH_OFFSET = {
     "sweet_potato": {"prep_months_before": 0, "growth_months": 5},
     "tomato": {"prep_months_before": 1, "growth_months": 4},
     "soybean": {"prep_months_before": 1, "growth_months": 3},
+    "sorghum": {"prep_months_before": 1, "growth_months": 4},
+    "finger_millet": {"prep_months_before": 1, "growth_months": 4},
+    "banana": {"prep_months_before": 0, "growth_months": 12},
+    "coffee": {"prep_months_before": 1, "growth_months": 36},
+    "tea": {"prep_months_before": 1, "growth_months": 48},
+    "onion": {"prep_months_before": 1, "growth_months": 4},
+    "carrot": {"prep_months_before": 1, "growth_months": 3},
+    "groundnut": {"prep_months_before": 1, "growth_months": 4},
 }
 
 

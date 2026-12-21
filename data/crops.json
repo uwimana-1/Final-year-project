@@ -284,6 +284,259 @@
         "Harvest when pods are dry and leaves begin to yellow.",
         "Can be intercropped with maize in row strips."
       ]
+    },
+    {
+      "key": "sorghum",
+      "name": "Sorghum",
+      "name_rw": "Ikinimba",
+      "category": "Cereal",
+      "icon": "🌾",
+      "description": "Drought-tolerant cereal grown across Rwanda's drier eastern and southern districts. Used for flour, porridge and local beer.",
+      "description_rw": "Ikinimba gitera kwihangana n'ubukana.",
+      "requirements": {
+        "rain_min_mm": 300,
+        "rain_max_mm": 800,
+        "temp_min_c": 18,
+        "temp_max_c": 32,
+        "season_mm": "300-600 mm per season",
+        "duration_days": 120,
+        "soil": "Sandy loam, well-drained"
+      },
+      "soils": [
+        "sandy_loam",
+        "loam",
+        "sandy"
+      ],
+      "best_seasons": [
+        "Long rains (Mar-May)",
+        "Short rains (Oct-Dec)"
+      ],
+      "tips": [
+        "Thin to one plant per hill after emergence.",
+        "Birds are the main pest - scare them off or net the field.",
+        "Harvest when grains are hard; dry fully before threshing."
+      ]
+    },
+    {
+      "key": "finger_millet",
+      "name": "Finger Millet",
+      "name_rw": "Ubyuro",
+      "category": "Cereal",
+      "icon": "🌾",
+      "description": "Nutritious traditional cereal grown by smallholders for porridge and beer. Very drought-tolerant.",
+      "description_rw": "Ubyuro ni ifaranga ryiza.",
+      "requirements": {
+        "rain_min_mm": 250,
+        "rain_max_mm": 700,
+        "temp_min_c": 15,
+        "temp_max_c": 30,
+        "season_mm": "250-500 mm per season",
+        "duration_days": 120,
+        "soil": "Sandy loam or loam"
+      },
+      "soils": [
+        "sandy_loam",
+        "loam",
+        "sandy"
+      ],
+      "best_seasons": [
+        "Long rains (Mar-May)",
+        "Short rains (Sep-Dec)"
+      ],
+      "tips": [
+        "Broadcast seed at onset of rains or plant in rows.",
+        "Weed early; millet competes poorly with weeds.",
+        "Harvest heads when grains harden, then dry on mats."
+      ]
+    },
+    {
+      "key": "banana",
+      "name": "Banana / Plantain",
+      "name_rw": "Ibirayi",
+      "category": "Fruit",
+      "icon": "🍌",
+      "description": "Staple fruit crop across Rwanda. 'Imvugara' dessert bananas for market, cooking bananas (plantains) for food.",
+      "description_rw": "Ibirayi ni igihingwa cyose.",
+      "requirements": {
+        "rain_min_mm": 800,
+        "rain_max_mm": 2000,
+        "temp_min_c": 15,
+        "temp_max_c": 32,
+        "season_mm": "800-1500 mm per year",
+        "duration_days": 365,
+        "soil": "Deep, fertile loam"
+      },
+      "soils": [
+        "loam",
+        "clay_loam",
+        "volcanic"
+      ],
+      "best_seasons": [
+        "Any - plant suckers at onset of rains"
+      ],
+      "tips": [
+        "Plant healthy suckers 2-3 m apart in a field.",
+        "Mulch heavily with grass to keep moisture and suppress weeds.",
+        "Remove old leaves and watch for banana weevil and Xanthomonas wilt."
+      ]
+    },
+    {
+      "key": "coffee",
+      "name": "Coffee",
+      "name_rw": "Ikawa",
+      "category": "Cash crop",
+      "icon": "☕",
+      "description": "Major export cash crop grown in Rwanda's highlands (800-2000 m). Arabica needs cool nights, moderate rain and shade.",
+      "description_rw": "Ikawa ni igihingwa cy'igihugu cyatangiye.",
+      "requirements": {
+        "rain_min_mm": 1000,
+        "rain_max_mm": 2000,
+        "temp_min_c": 15,
+        "temp_max_c": 24,
+        "season_mm": "1000-1500 mm per year",
+        "duration_days": 1095,
+        "soil": "Deep volcanic loam"
+      },
+      "soils": [
+        "volcanic",
+        "loam",
+        "clay_loam"
+      ],
+      "best_seasons": [
+        "Long rains (Mar-May) - for planting"
+      ],
+      "tips": [
+        "Plant grafted/selected seedlings at start of long rains.",
+        "Prune regularly and mulch with grass or prunings.",
+        "Watch for coffee berry disease in wet periods."
+      ]
+    },
+    {
+      "key": "tea",
+      "name": "Tea",
+      "name_rw": "Icyayi",
+      "category": "Cash crop",
+      "icon": "🍵",
+      "description": "Perennial cash crop on Rwanda's high-altitude ridges. Plucked every 7-14 days once established.",
+      "description_rw": "Icyayi ni igihingwa cyatangiye.",
+      "requirements": {
+        "rain_min_mm": 1200,
+        "rain_max_mm": 2500,
+        "temp_min_c": 15,
+        "temp_max_c": 25,
+        "season_mm": "1200-2000 mm per year",
+        "duration_days": 1460,
+        "soil": "Deep acid loam"
+      },
+      "soils": [
+        "volcanic",
+        "loam",
+        "silt_loam"
+      ],
+      "best_seasons": [
+        "Long rains (Mar-May) - for planting"
+      ],
+      "tips": [
+        "Plant vegetative cuttings in well-prepared beds.",
+        "Pluck two leaves and a bud regularly once bushes mature.",
+        "Apply fertilizer in split doses during the rains."
+      ]
+    },
+    {
+      "key": "onion",
+      "name": "Onion",
+      "name_rw": "Igitunguru",
+      "category": "Vegetable",
+      "icon": "🧅",
+      "description": "High-value vegetable grown in Rwanda's highlands and marketed widely. Needs cool temperatures and steady moisture.",
+      "description_rw": "Igitunguru ni igihingwa cyiza.",
+      "requirements": {
+        "rain_min_mm": 400,
+        "rain_max_mm": 800,
+        "temp_min_c": 13,
+        "temp_max_c": 25,
+        "season_mm": "400-600 mm per season",
+        "duration_days": 120,
+        "soil": "Light, well-drained loam"
+      },
+      "soils": [
+        "loam",
+        "sandy_loam",
+        "silt_loam"
+      ],
+      "best_seasons": [
+        "Long rains (Mar-May)",
+        "Short rains (Sep-Dec)"
+      ],
+      "tips": [
+        "Transplant seedlings 10-15 cm tall after 6-8 weeks in nursery.",
+        "Space 10-15 cm between plants; mulch to conserve moisture.",
+        "Harvest when tops fall over; cure bulbs before storage."
+      ]
+    },
+    {
+      "key": "carrot",
+      "name": "Carrot",
+      "name_rw": "Ikaroti",
+      "category": "Vegetable",
+      "icon": "🥕",
+      "description": "Popular root vegetable for local markets. Needs loose, stone-free soil for straight roots.",
+      "description_rw": "Ikaroti ni igihingwa cyiza.",
+      "requirements": {
+        "rain_min_mm": 300,
+        "rain_max_mm": 700,
+        "temp_min_c": 15,
+        "temp_max_c": 24,
+        "season_mm": "300-500 mm per season",
+        "duration_days": 100,
+        "soil": "Deep sandy loam, stone-free"
+      },
+      "soils": [
+        "sandy_loam",
+        "loam",
+        "sandy"
+      ],
+      "best_seasons": [
+        "Long rains (Mar-May)",
+        "Short rains (Sep-Nov)"
+      ],
+      "tips": [
+        "Sow thinly in rows; thin seedlings to 5-8 cm apart.",
+        "Keep soil moist but not waterlogged to avoid cracking.",
+        "Harvest when roots are finger-thick, before they become woody."
+      ]
+    },
+    {
+      "key": "groundnut",
+      "name": "Groundnut",
+      "name_rw": "Ibinyampeke",
+      "category": "Legume",
+      "icon": "🥜",
+      "description": "Valuable legume for food and oil, grown by smallholders in Rwanda's drier areas. Fixes soil nitrogen.",
+      "description_rw": "Ibinyampeke ni inyama nziza.",
+      "requirements": {
+        "rain_min_mm": 300,
+        "rain_max_mm": 700,
+        "temp_min_c": 20,
+        "temp_max_c": 30,
+        "season_mm": "300-500 mm per season",
+        "duration_days": 110,
+        "soil": "Sandy loam, well-drained"
+      },
+      "soils": [
+        "sandy_loam",
+        "loam",
+        "sandy"
+      ],
+      "best_seasons": [
+        "Long rains (Mar-May)",
+        "Short rains (Oct-Dec)"
+      ],
+      "tips": [
+        "Plant shelled seeds 5 cm deep, 30 cm apart, at onset of rains.",
+        "Hill plants once when flowering starts.",
+        "Harvest when leaves yellow; dry pods fully before shelling."
+      ]
     }
   ],
   "soil_types": [
