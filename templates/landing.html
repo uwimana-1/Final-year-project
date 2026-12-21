@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b7a3d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
+  <title>AGRISEASON RWANDA — Smart farming decisions</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-body">
+<div class="position-fixed top-0 end-0 p-3" style="z-index:1050">
+  <select class="form-select form-select-sm lang-switch shadow" style="width:auto">
+    <option value="en">English</option>
+    <option value="rw">Kinyarwanda</option>
+  </select>
+</div>
+
+<div class="container py-4">
+  <!-- Hero -->
+  <div class="text-center text-white mb-4" style="padding-top:1rem">
+    <div class="display-3">🌾</div>
+    <h1 class="fw-bold">AGRISEASON <span class="text-warning">RWANDA</span></h1>
+    <p class="lead mb-3" data-i18n="land.subtitle">Smart farming decisions for every Rwandan farmer</p>
+    <div class="d-flex gap-2 justify-content-center flex-wrap">
+      <a href="/login" class="btn btn-light btn-lg px-4" data-i18n="auth.login">Login</a>
+      <a href="/register" class="btn btn-warning btn-lg px-4 fw-semibold" data-i18n="auth.register">Register</a>
+    </div>
+  </div>
+
+  <div class="row g-3 justify-content-center">
+    <!-- Weather checker (no login needed) -->
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-success text-white" data-i18n="land.weather">Check weather — no account needed</div>
+        <div class="card-body">
+          <label class="form-label small fw-semibold" data-i18n="auth.district">District</label>
+          <select id="guestDistrict" class="form-select mb-3">
+            <option value="" data-i18n="auth.selectDistrict">Select district…</option>
+          </select>
+          <div id="guestWeather" class="small">
+            <p class="text-muted mb-0" data-i18n="land.weatherHint">Pick your district to see today's conditions and the 7-day forecast.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Announcements -->
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-light fw-semibold" data-i18n="land.announcements">Announcements</div>
+        <div class="card-body" id="guestAnnouncements">
+          <p class="text-muted small mb-0" data-i18n="dash.loading">Loading…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="row g-3 mt-1 justify-content-center">
+    <div class="col-6 col-md-3">
+      <div class="card stat-card h-100 text-center"><div class="card-body">
+        <div class="fs-3">🌦️</div><div class="fw-semibold small" data-i18n="land.f1">7-day forecast</div>
+      </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card stat-card h-100 text-center"><div class="card-body">
+        <div class="fs-3">🗓️</div><div class="fw-semibold small" data-i18n="land.f2">Season advice</div>
+      </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card stat-card h-100 text-center"><div class="card-body">
+        <div class="fs-3">🌱</div><div class="fw-semibold small" data-i18n="land.f3">Crop recommendations</div>
+      </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card stat-card h-100 text-center"><div class="card-body">
+        <div class="fs-3">📚</div><div class="fw-semibold small" data-i18n="land.f4">Farming knowledge</div>
+      </div></div>
+    </div>
+  </div>
+
+  <p class="text-center text-white-50 small mt-4" data-i18n="auth.footer">© 2026 AGRISEASON RWANDA — supporting Rwandan agriculture</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script>
+const WMO = {0:'Clear sky',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',
+  51:'Light drizzle',53:'Drizzle',55:'Dense drizzle',61:'Slight rain',63:'Rain',65:'Heavy rain',
+  71:'Slight snow',73:'Snow',75:'Heavy snow',80:'Slight showers',81:'Showers',82:'Violent showers',
+  95:'Thunderstorm',96:'Thunderstorm',99:'Thunderstorm'};
+
+async function loadDistricts(){
+  try{
+    const data=await fetchJSON('/api/locations');
+    const sel=document.getElementById('guestDistrict');
+    for(const [prov,ds] of Object.entries(data)){
+      const g=document.createElement('optgroup'); g.label=prov;
+      ds.forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent=d;g.appendChild(o);});
+      sel.appendChild(g);
+    }
+  }catch(e){}
+}
+
+async function loadGuestWeather(){
+  const d=document.getElementById('guestDistrict').value;
+  const box=document.getElementById('guestWeather');
+  if(!d){ box.innerHTML='<p class="text-muted mb-0">'+esc(t('land.weatherHint'))+'</p>'; return; }
+  box.innerHTML='<p class="text-muted mb-0">'+esc(t('dash.loading'))+'</p>';
+  try{
+    const w=await fetchJSON('/api/public-weather?district='+encodeURIComponent(d));
+    if(w.error) throw new Error(w.error);
+    const c=w.current||{}, daily=w.daily||{};
+    const rain=daily.precipitation_sum||[];
+    const next7=rain.reduce((s,r)=>s+(r||0),0);
+    const todayIdx=(daily.time||[]).indexOf(new Date().toISOString().slice(0,10));
+    box.innerHTML=`
+      <div class="d-flex justify-content-between mb-1">
+        <span>${esc(WMO[c.weather_code]||'—')}</span>
+        <span class="fw-bold fs-5">${c.temperature_2m!=null?c.temperature_2m.toFixed(1)+'°C':'—'}</span>
+      </div>
+      <div class="d-flex justify-content-between text-muted">
+        <span>${esc(t('dash.rain'))}: ${c.precipitation!=null?c.precipitation.toFixed(1)+' mm':'—'}</span>
+        <span>${esc(t('dash.humidity'))}: ${c.relative_humidity_2m!=null?c.relative_humidity_2m+'%':'—'}</span>
+      </div>
+      <div class="d-flex justify-content-between text-muted">
+        <span>${esc(t('dash.wind'))}: ${c.wind_speed_10m!=null?c.wind_speed_10m.toFixed(0)+' km/h':'—'}</span>
+        <span>${esc(t('land.next7'))}: ${next7.toFixed(0)} mm</span>
+      </div>
+      <p class="text-muted mt-2 mb-0" style="font-size:.75rem">${esc(w.source||'')} • ${esc(w.fetched_at||'')}</p>
+      <a href="/register" class="btn btn-success btn-sm w-100 mt-2" data-i18n="land.signupForMore">Sign up for season advice & crop tips</a>`;
+  }catch(e){
+    box.innerHTML='<p class="text-danger small mb-0">'+esc(e.message)+'</p>';
+  }
+}
+
+async function loadAnnouncements(){
+  const el=document.getElementById('guestAnnouncements');
+  try{
+    const list=await fetchJSON('/api/announcements');
+    el.innerHTML=list.length?
+      list.slice(0,4).map(a=>`<div class="mb-2"><b>${esc(a.title)}</b><br><span class="text-muted">${esc(a.created_at)}</span><br>${esc(a.body).slice(0,140)}${a.body.length>140?'…':''}</div>`).join('')
+      :'<p class="text-muted small mb-0">'+esc(t('adv.noAlerts'))+'</p>';
+  }catch(e){ el.innerHTML=''; }
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  loadDistricts(); loadAnnouncements();
+  document.getElementById('guestDistrict').addEventListener('change',loadGuestWeather);
+});
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/static/sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

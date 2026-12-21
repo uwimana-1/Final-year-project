@@ -116,7 +116,9 @@ def register_routes(app):
     # ---------------- auth ----------------
     @app.route("/")
     def index():
-        return redirect(url_for("dashboard" if current_user() else "login"))
+        if current_user():
+            return redirect(url_for("dashboard"))
+        return render_template("landing.html")
 
     @app.route("/login", methods=["GET", "POST"])
     def login():
@@ -250,6 +252,22 @@ def register_routes(app):
         u.latitude, u.longitude = lat, lon
         db.session.commit()
         return jsonify({"ok": True, "latitude": lat, "longitude": lon})
+
+    @app.route("/api/public-weather")
+    def api_public_weather():
+        """Weather for guests on the landing page (district or lat/lon)."""
+        from weather import get_weather, WeatherUnavailable
+        lat = request.args.get("lat", type=float)
+        lon = request.args.get("lon", type=float)
+        district = (request.args.get("district") or "").strip()
+        if (lat is None or lon is None) and district:
+            lat, lon = district_coords(district)
+        if not valid_coords(lat, lon):
+            return jsonify({"error": "Please choose a district."}), 400
+        try:
+            return jsonify(get_weather(lat, lon))
+        except WeatherUnavailable as e:
+            return jsonify({"error": str(e)}), 503
 
     @app.route("/api/geocode")
     def api_geocode():
